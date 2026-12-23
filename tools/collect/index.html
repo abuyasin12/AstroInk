@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>AsterInk inktverzameling</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+  :root { --bg:#f7f7f5; --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d9de; --accent:#1f5fbf; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151517; --fg:#ececf0; --muted:#9a9aa3; --line:#34343a; --accent:#7aa7ff; --card:#1e1e22; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .muted { color:var(--muted); font-size:14px; }
+  #prompt { font-size: 28px; min-height: 64px; display:flex; align-items:center; justify-content:center; overflow-x:auto; }
+  #pad { width:100%; height: 46vh; min-height: 260px; background:#fff; border:2px solid var(--line); border-radius:10px; touch-action:none; display:block; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { font:inherit; padding:10px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  input[type=text] { font:inherit; padding:8px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--fg); }
+  label { display:block; margin:6px 0; }
+  .hidden { display:none; }
+  .spacer { flex:1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AsterInk: handschrift verzamelen</h1>
+
+  <section id="consent" class="card">
+    <p>Je schrijft formules of tekst na met pen of vinger. De streken (positie en relatieve tijd) worden
+      opgeslagen en later gepubliceerd als open dataset voor het trainen en testen van
+      AsterInk. Er worden geen naam, IP-adres of apparaat-ID opgeslagen.</p>
+    <label><input type="checkbox" id="c-adult"> Ik ben 18 jaar of ouder.</label>
+    <label><input type="checkbox" id="c-own"> Ik schrijf zelf; dit is mijn eigen handschrift.</label>
+    <label><input type="checkbox" id="c-lic"> Mijn inkt mag gepubliceerd worden onder
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>.</label>
+    <label>Schrijverscode (zelf gekozen, geen naam): <input type="text" id="writer" maxlength="24" placeholder="bijv. w-otter-17"></label>
+    <label>Wat schrijf je?
+      <select id="task">
+        <option value="math">Wiskunde (formules)</option>
+        <option value="text:nl">Tekst: Nederlands</option>
+        <option value="text:en">Tekst: English</option>
+        <option value="text:tr">Tekst: Türkçe</option>
+        <option value="text:es">Tekst: Español</option>
+        <option value="text:fr">Tekst: Français</option>
+        <option value="text:ms">Tekst: Bahasa Melayu</option>
+        <option value="text:id">Tekst: Bahasa Indonesia</option>
+      </select></label>
+    <label>Schrijfhand:
+      <select id="hand"><option value="">zeg ik liever niet</option><option>rechts</option><option>links</option></select></label>
+    <p class="muted">Je kunt later vragen om verwijdering van je samples via je schrijverscode.</p>
+    <button class="primary" id="start" disabled>Beginnen</button>
+  </section>
+
+  <section id="work" class="hidden">
+    <div class="card">
+      <div class="row"><span class="muted" id="progress"></span><span class="spacer"></span><span class="muted" id="meta"></span></div>
+      <div id="prompt"></div>
+      <p class="muted" id="hint-math">Schrijf de formule hieronder zoals je hem op papier zou schrijven. Notatie volgt het profiel
+        (<b>nl</b>: 1,5 en (1,5; 2,5); <b>standard</b>: 1.5 en (1.5, 2.5)).</p>
+      <p class="muted hidden" id="hint-text">Schrijf de tekst hieronder zoals je normaal schrijft: los of aan elkaar,
+        met dezelfde hoofdletters, accenten en leestekens.</p>
+    </div>
+    <canvas id="pad"></canvas>
+    <div class="row" style="margin-top:12px">
+      <button id="undo">Laatste streek weg</button>
+      <button id="clear">Wissen</button>
+      <span class="spacer"></span>
+      <button id="skip">Overslaan</button>
+      <button class="primary" id="next">Opslaan en volgende</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row">
+        <span class="muted" id="saved"></span><span class="spacer"></span>
+        <button id="export">Exporteren (JSONL)</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+// Prompts: analysis/schoolmath/prompts_v1.jsonl (math) and analysis/text-prompts/latin_v1.jsonl
+// (text). Serve the repository root, e.g.
+//   python -m http.server 8000   and open http://localhost:8000/tools/collect/
+const PROMPT_URLS = { math: "../../analysis/schoolmath/prompts_v1.jsonl",
+                      text: "../../analysis/text-prompts/latin_v1.jsonl" };
+const STORE = "asterink-collect-v1";
+
+const $ = (id) => document.getElementById(id);
+let prompts = [], order = [], pos = 0, strokes = [], cur = null, t0 = null;
+let state = { writer: "", hand: "", task: "math", samples: [] };
+let kind = "math", lang = null;
+try { state = JSON.parse(localStorage.getItem(STORE)) || state; } catch (_) {}
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (_) {} };
+
+// consent -------------------------------------------------------------------------
+const checks = ["c-adult", "c-own", "c-lic"].map($);
+const updateStart = () => { $("start").disabled = !(checks.every(c => c.checked) && /^[\w-]{3,24}$/.test($("writer").value)); };
+checks.forEach(c => c.addEventListener("change", updateStart));
+$("writer").addEventListener("input", updateStart);
+$("writer").value = state.writer || "";
+$("hand").value = state.hand || "";
+$("task").value = state.task || "math";
+updateStart();
+
+$("start").addEventListener("click", async () => {
+  state.writer = $("writer").value; state.hand = $("hand").value; state.task = $("task").value; persist();
+  [kind, lang] = state.task.split(":");
+  const text = await (await fetch(PROMPT_URLS[kind])).text();
+  prompts = text.trim().split("\n").map(l => JSON.parse(l)).filter(p => kind === "math" || p.lang === lang);
+  $("hint-math").classList.toggle("hidden", kind !== "math");
+  $("hint-text").classList.toggle("hidden", kind !== "text");
+  const done = new Set(state.samples.map(s => s.prompt_id));
+  // deterministic per-writer shuffle so different writers cover different prompts first
+  let h = 0; for (const ch of state.writer) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  order = prompts.map((_, i) => i).sort((a, b) => ((a * 2654435761 + h) >>> 0) % 1000003 - ((b * 2654435761 + h) >>> 0) % 1000003)
+                 .filter(i => !done.has(prompts[i].id));
+  pos = 0;
+  $("consent").classList.add("hidden"); $("work").classList.remove("hidden");
+  resize(); show();
+});
+
+// drawing -------------------------------------------------------------------------
+const pad = $("pad"), ctx = pad.getContext("2d");
+function resize() {
+  const r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+  ctx.setTransform(d, 0, 0, d, 0, 0); redraw();
+}
+window.addEventListener("resize", resize);
+function redraw() {
+  const r = pad.getBoundingClientRect();
+  ctx.clearRect(0, 0, r.width, r.height);
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 2.5; ctx.strokeStyle = "#111";
+  for (const s of strokes.concat(cur ? [cur] : [])) {
+    ctx.beginPath();
+    s.points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    if (s.points.length === 1) ctx.lineTo(s.points[0][0] + 0.1, s.points[0][1]);
+    ctx.stroke();
+  }
+}
+const pt = (e) => { const r = pad.getBoundingClientRect(); if (t0 === null) t0 = e.timeStamp;
+  return [+(e.clientX - r.left).toFixed(2), +(e.clientY - r.top).toFixed(2), Math.round(e.timeStamp - t0), +(e.pressure || 0).toFixed(3)]; };
+pad.addEventListener("pointerdown", (e) => { pad.setPointerCapture(e.pointerId); cur = { pointerType: e.pointerType, points: [pt(e)] }; redraw(); });
+pad.addEventListener("pointermove", (e) => {
+  if (!cur) return;
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  for (const ev of evs) cur.points.push(pt(ev));
+  redraw();
+});
+const end = () => { if (cur) { strokes.push(cur); cur = null; redraw(); } };
+pad.addEventListener("pointerup", end); pad.addEventListener("pointercancel", end);
+
+$("undo").addEventListener("click", () => { strokes.pop(); redraw(); });
+$("clear").addEventListener("click", () => { strokes = []; t0 = null; redraw(); });
+
+function show() {
+  strokes = []; cur = null; t0 = null; redraw();
+  $("saved").textContent = `${state.samples.length} samples opgeslagen in deze browser`;
+  if (pos >= order.length) { $("prompt").textContent = "Klaar, dank je wel! Vergeet niet te exporteren."; $("next").disabled = true; return; }
+  const p = prompts[order[pos]];
+  if (kind === "text") {
+    $("prompt").textContent = p.text; $("prompt").lang = p.lang; $("prompt").dir = p.dir;
+    $("progress").textContent = `Tekst ${pos + 1} van ${order.length}`;
+    $("meta").textContent = `taal: ${p.lang} · ${p.category}`;
+    return;
+  }
+  $("prompt").removeAttribute("lang"); $("prompt").dir = "ltr";
+  // Labels write function names as plain letters (MathWriting style); render them upright.
+  const shown = p.latex.replace(/^\^/, "{}^").replace(/(sin|cos|tan|ln|log|lim)(?=[(_^{])/g, "\\operatorname{$1}");
+  try { katex.render(shown, $("prompt"), { throwOnError: false, displayMode: true }); }
+  catch (_) { $("prompt").textContent = p.latex; }
+  $("progress").textContent = `Formule ${pos + 1} van ${order.length}`;
+  $("meta").textContent = `profiel: ${p.profile} · ${p.category}`;
+}
+$("skip").addEventListener("click", () => { pos++; show(); });
+$("next").addEventListener("click", () => {
+  if (!strokes.length) return;
+  const p = prompts[order[pos]], r = pad.getBoundingClientRect();
+  const what = kind === "text"
+    ? { kind, label: p.text, lang: p.lang, script: p.script, dir: p.dir }
+    : { kind, label: p.latex, profile: p.profile };
+  state.samples.push({
+    prompt_id: p.id, ...what, category: p.category,
+    writer: state.writer, hand: state.hand, license: "CC-BY-4.0",
+    pointer_types: [...new Set(strokes.map(s => s.pointerType))],
+    canvas: [Math.round(r.width), Math.round(r.height)],
+    strokes: strokes.map(s => s.points),   // [x, y, t_ms_relative, pressure]
+  });
+  persist(); pos++; show();
+});
+$("export").addEventListener("click", () => {
+  const blob = new Blob([state.samples.map(s => JSON.stringify(s)).join("\n") + "\n"], { type: "application/jsonl" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `asterink-ink-${state.writer}.jsonl`; a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

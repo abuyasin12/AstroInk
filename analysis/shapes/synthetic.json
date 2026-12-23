@@ -1,0 +1,261 @@
+{
+  "n": 60,
+  "seed": 42,
+  "top1": 0.9704301075268817,
+  "top3": 0.9935483870967742,
+  "msPerShape": 58.089763010752684,
+  "rows": [
+    {
+      "kind": "line",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 0.22981166666666725,
+      "confusions": []
+    },
+    {
+      "kind": "dashed_line",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 0.10783333333333427,
+      "confusions": []
+    },
+    {
+      "kind": "arrow",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 0.23949333333333508,
+      "confusions": []
+    },
+    {
+      "kind": "dashed_arrow",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 0.12391166666666417,
+      "confusions": []
+    },
+    {
+      "kind": "dot",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 0.7372149999999991,
+      "confusions": [
+        "circle 1"
+      ]
+    },
+    {
+      "kind": "circle",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 0.3856583333333328,
+      "confusions": []
+    },
+    {
+      "kind": "ellipse",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 9.935661666666658,
+      "confusions": []
+    },
+    {
+      "kind": "triangle",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 8.38413833333332,
+      "confusions": [
+        "triangular_pyramid 1"
+      ]
+    },
+    {
+      "kind": "square",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 25.339983333333326,
+      "confusions": []
+    },
+    {
+      "kind": "rectangle",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 22.83365500000002,
+      "confusions": []
+    },
+    {
+      "kind": "rhombus",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 36.98789166666664,
+      "confusions": [
+        "arrow 1"
+      ]
+    },
+    {
+      "kind": "parallelogram",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 30.770618333333278,
+      "confusions": []
+    },
+    {
+      "kind": "trapezium",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 44.58193833333332,
+      "confusions": [
+        "hemisphere 1"
+      ]
+    },
+    {
+      "kind": "quadrilateral",
+      "top1": 0.8666666666666667,
+      "top3": 1,
+      "msPerShape": 116.81834500000001,
+      "confusions": [
+        "triangle 3",
+        "cone 2",
+        "square 1"
+      ]
+    },
+    {
+      "kind": "pentagon",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 6.318286666666609,
+      "confusions": []
+    },
+    {
+      "kind": "hexagon",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 26.26919333333335,
+      "confusions": []
+    },
+    {
+      "kind": "octagon",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 51.85009666666665,
+      "confusions": [
+        "circle 1"
+      ]
+    },
+    {
+      "kind": "polygon",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 82.90485833333356,
+      "confusions": []
+    },
+    {
+      "kind": "heart",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 8.443951666666544,
+      "confusions": [
+        "(none) 1"
+      ]
+    },
+    {
+      "kind": "star",
+      "top1": 0.9833333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 24.601228333333225,
+      "confusions": [
+        "(none) 1"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 9.197949999999945,
+      "confusions": []
+    },
+    {
+      "kind": "speech_bubble",
+      "top1": 0.9333333333333333,
+      "top3": 0.9833333333333333,
+      "msPerShape": 36.40853833333331,
+      "confusions": [
+        "cone 2",
+        "arrow 1",
+        "ellipse 1"
+      ]
+    },
+    {
+      "kind": "cube",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 134.0893533333332,
+      "confusions": []
+    },
+    {
+      "kind": "cylinder",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 128.29197500000046,
+      "confusions": []
+    },
+    {
+      "kind": "cone",
+      "top1": 0.7833333333333333,
+      "top3": 0.95,
+      "msPerShape": 182.25280166666647,
+      "confusions": [
+        "triangle 9",
+        "frustum 3",
+        "square_pyramid 1"
+      ]
+    },
+    {
+      "kind": "sphere",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 67.1548166666671,
+      "confusions": []
+    },
+    {
+      "kind": "square_pyramid",
+      "top1": 0.85,
+      "top3": 1,
+      "msPerShape": 166.86967333333413,
+      "confusions": [
+        "triangular_pyramid 9"
+      ]
+    },
+    {
+      "kind": "triangular_pyramid",
+      "top1": 0.9,
+      "top3": 0.9833333333333333,
+      "msPerShape": 162.38485333333375,
+      "confusions": [
+        "square_pyramid 5",
+        "(none) 1"
+      ]
+    },
+    {
+      "kind": "hemisphere",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 140.80611833333242,
+      "confusions": []
+    },
+    {
+      "kind": "frustum",
+      "top1": 0.8666666666666667,
+      "top3": 1,
+      "msPerShape": 166.03564499999823,
+      "confusions": [
+        "(none) 6",
+        "trapezium 1",
+        "cone 1"
+      ]
+    },
+    {
+      "kind": "ellipsoid",
+      "top1": 1,
+      "top3": 1,
+      "msPerShape": 109.42715833333423,
+      "confusions": []
+    }
+  ]
+}

@@ -1,0 +1,1612 @@
+{
+ "samples": 165629,
+ "tokens": 236,
+ "by_source": {
+  "hwrt": 125209,
+  "detexify": 31660,
+  "uji2": 8760
+ },
+ "by_split": {
+  "test": 18634,
+  "train": 146995
+ },
+ "detexify_duplicates_of_hwrt_dropped": 126856,
+ "per_token": {
+  "!": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "(": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  ")": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "*": {
+   "hwrt:train": 497,
+   "hwrt:test": 60,
+   "detexify:train": 306,
+   "detexify:test": 35
+  },
+  "+": {
+   "hwrt:train": 82,
+   "hwrt:test": 8
+  },
+  ",": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "-": {
+   "hwrt:train": 109,
+   "hwrt:test": 9,
+   "detexify:train": 38,
+   "detexify:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  ".": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "/": {
+   "hwrt:train": 476,
+   "hwrt:test": 56,
+   "detexify:train": 291,
+   "detexify:test": 34
+  },
+  "0": {
+   "hwrt:train": 125,
+   "hwrt:test": 8,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "1": {
+   "hwrt:train": 111,
+   "hwrt:test": 7,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "2": {
+   "hwrt:train": 116,
+   "hwrt:test": 8,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "3": {
+   "hwrt:train": 111,
+   "hwrt:test": 9,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "4": {
+   "hwrt:train": 56,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "5": {
+   "hwrt:train": 73,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "6": {
+   "hwrt:train": 93,
+   "hwrt:test": 7,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "7": {
+   "hwrt:train": 70,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "8": {
+   "hwrt:train": 111,
+   "hwrt:test": 10,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "9": {
+   "hwrt:train": 82,
+   "hwrt:test": 8,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  ":": {
+   "detexify:train": 62,
+   "detexify:test": 6,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  ";": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "<": {
+   "hwrt:train": 108,
+   "hwrt:test": 6,
+   "detexify:train": 626,
+   "detexify:test": 74,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  ">": {
+   "hwrt:train": 94,
+   "hwrt:test": 7,
+   "detexify:train": 616,
+   "detexify:test": 68,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "?": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "A": {
+   "hwrt:test": 8,
+   "hwrt:train": 151,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "B": {
+   "hwrt:train": 60,
+   "hwrt:test": 1,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "C": {
+   "hwrt:train": 102,
+   "hwrt:test": 32,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "D": {
+   "hwrt:train": 56,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "E": {
+   "hwrt:train": 51,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "F": {
+   "hwrt:train": 53,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "G": {
+   "hwrt:train": 113,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "H": {
+   "hwrt:train": 62,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "I": {
+   "hwrt:train": 96,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "J": {
+   "hwrt:train": 101,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "K": {
+   "hwrt:train": 94,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "L": {
+   "hwrt:train": 106,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "M": {
+   "hwrt:train": 117,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "N": {
+   "hwrt:train": 102,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "O": {
+   "hwrt:train": 79,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "P": {
+   "hwrt:train": 71,
+   "hwrt:test": 1,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "Q": {
+   "hwrt:train": 65,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "R": {
+   "hwrt:train": 82,
+   "hwrt:test": 1,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "S": {
+   "hwrt:train": 59,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "T": {
+   "hwrt:train": 52,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "U": {
+   "hwrt:train": 57,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "V": {
+   "hwrt:train": 53,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "W": {
+   "hwrt:train": 59,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "X": {
+   "hwrt:train": 53,
+   "hwrt:test": 1,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "Y": {
+   "hwrt:train": 54,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "Z": {
+   "hwrt:train": 60,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "[": {
+   "hwrt:train": 841,
+   "hwrt:test": 75,
+   "detexify:train": 165,
+   "detexify:test": 21
+  },
+  "\\#": {
+   "hwrt:train": 968,
+   "hwrt:test": 99,
+   "detexify:train": 221,
+   "detexify:test": 21
+  },
+  "\\%": {
+   "hwrt:train": 789,
+   "hwrt:test": 98,
+   "detexify:train": 132,
+   "detexify:test": 14
+  },
+  "\\&": {
+   "hwrt:train": 1173,
+   "hwrt:test": 113,
+   "detexify:train": 229,
+   "detexify:test": 24
+  },
+  "\\Delta": {
+   "hwrt:train": 897,
+   "hwrt:test": 99,
+   "detexify:train": 150,
+   "detexify:test": 21
+  },
+  "\\Gamma": {
+   "hwrt:train": 564,
+   "hwrt:test": 57,
+   "detexify:test": 9,
+   "detexify:train": 86
+  },
+  "\\Lambda": {
+   "hwrt:train": 395,
+   "hwrt:test": 46,
+   "detexify:train": 60,
+   "detexify:test": 8
+  },
+  "\\Leftrightarrow": {
+   "hwrt:train": 1099,
+   "hwrt:test": 136,
+   "detexify:train": 229,
+   "detexify:test": 15
+  },
+  "\\Omega": {
+   "hwrt:train": 750,
+   "hwrt:test": 73,
+   "detexify:train": 148,
+   "detexify:test": 31
+  },
+  "\\Phi": {
+   "hwrt:train": 544,
+   "hwrt:test": 63,
+   "detexify:train": 84,
+   "detexify:test": 7
+  },
+  "\\Pi": {
+   "hwrt:train": 708,
+   "hwrt:test": 91,
+   "detexify:test": 18,
+   "detexify:train": 141
+  },
+  "\\Psi": {
+   "hwrt:train": 399,
+   "hwrt:test": 49,
+   "detexify:train": 71,
+   "detexify:test": 10
+  },
+  "\\Rightarrow": {
+   "hwrt:train": 1833,
+   "hwrt:test": 196,
+   "detexify:train": 368,
+   "detexify:test": 33
+  },
+  "\\Sigma": {
+   "hwrt:train": 1705,
+   "hwrt:test": 205,
+   "detexify:train": 302,
+   "detexify:test": 33
+  },
+  "\\Theta": {
+   "hwrt:train": 422,
+   "hwrt:test": 39,
+   "detexify:test": 4,
+   "detexify:train": 38
+  },
+  "\\Upsilon": {
+   "detexify:train": 122,
+   "detexify:test": 23
+  },
+  "\\Vdash": {
+   "hwrt:train": 124,
+   "hwrt:test": 11,
+   "detexify:train": 32,
+   "detexify:test": 1
+  },
+  "\\Xi": {
+   "hwrt:train": 356,
+   "hwrt:test": 42,
+   "detexify:train": 59,
+   "detexify:test": 7
+  },
+  "\\_": {
+   "detexify:train": 152,
+   "detexify:test": 20
+  },
+  "\\aleph": {
+   "hwrt:train": 677,
+   "hwrt:test": 86,
+   "detexify:train": 111,
+   "detexify:test": 9
+  },
+  "\\alpha": {
+   "hwrt:train": 2337,
+   "hwrt:test": 264,
+   "detexify:train": 457,
+   "detexify:test": 46
+  },
+  "\\angle": {
+   "hwrt:train": 225,
+   "hwrt:test": 15,
+   "detexify:train": 34,
+   "detexify:test": 5
+  },
+  "\\approx": {
+   "hwrt:train": 1802,
+   "hwrt:test": 239,
+   "detexify:train": 385,
+   "detexify:test": 45
+  },
+  "\\backslash": {
+   "hwrt:train": 711,
+   "hwrt:test": 63,
+   "detexify:test": 38,
+   "detexify:train": 293
+  },
+  "\\beta": {
+   "hwrt:train": 1024,
+   "hwrt:test": 107,
+   "detexify:train": 165,
+   "detexify:test": 25
+  },
+  "\\bigcap": {
+   "detexify:train": 243,
+   "detexify:test": 34
+  },
+  "\\bigcirc": {
+   "detexify:train": 177,
+   "detexify:test": 20
+  },
+  "\\bigcup": {
+   "detexify:train": 411,
+   "detexify:test": 35
+  },
+  "\\bigoplus": {
+   "detexify:train": 377,
+   "detexify:test": 49
+  },
+  "\\bigvee": {
+   "detexify:train": 149,
+   "detexify:test": 15
+  },
+  "\\bigwedge": {
+   "detexify:train": 216,
+   "detexify:test": 29
+  },
+  "\\bullet": {
+   "hwrt:train": 267,
+   "hwrt:test": 83,
+   "detexify:train": 36,
+   "detexify:test": 3
+  },
+  "\\cap": {
+   "hwrt:train": 996,
+   "hwrt:test": 102,
+   "detexify:train": 235,
+   "detexify:test": 17
+  },
+  "\\cdot": {
+   "hwrt:train": 194,
+   "hwrt:test": 561,
+   "detexify:train": 21,
+   "detexify:test": 4
+  },
+  "\\chi": {
+   "hwrt:train": 842,
+   "hwrt:test": 87,
+   "detexify:train": 177,
+   "detexify:test": 24
+  },
+  "\\circ": {
+   "hwrt:train": 1506,
+   "hwrt:test": 145,
+   "detexify:train": 328,
+   "detexify:test": 38
+  },
+  "\\cong": {
+   "hwrt:train": 1248,
+   "hwrt:test": 151,
+   "detexify:train": 245,
+   "detexify:test": 21
+  },
+  "\\cup": {
+   "hwrt:train": 844,
+   "hwrt:test": 79,
+   "detexify:train": 161,
+   "detexify:test": 34
+  },
+  "\\dagger": {
+   "detexify:train": 158,
+   "detexify:test": 14
+  },
+  "\\delta": {
+   "hwrt:train": 1141,
+   "hwrt:test": 105,
+   "detexify:test": 22,
+   "detexify:train": 163
+  },
+  "\\div": {
+   "hwrt:train": 305,
+   "hwrt:test": 30,
+   "detexify:train": 106,
+   "detexify:test": 17
+  },
+  "\\emptyset": {
+   "hwrt:train": 1288,
+   "hwrt:test": 123,
+   "detexify:train": 250,
+   "detexify:test": 31
+  },
+  "\\epsilon": {
+   "hwrt:train": 1149,
+   "hwrt:test": 136,
+   "detexify:test": 21,
+   "detexify:train": 163
+  },
+  "\\equiv": {
+   "hwrt:train": 2260,
+   "hwrt:test": 258,
+   "detexify:train": 435,
+   "detexify:test": 51
+  },
+  "\\eta": {
+   "hwrt:train": 619,
+   "hwrt:test": 67,
+   "detexify:train": 128,
+   "detexify:test": 9
+  },
+  "\\exists": {
+   "hwrt:train": 1275,
+   "hwrt:test": 127,
+   "detexify:train": 267,
+   "detexify:test": 29
+  },
+  "\\forall": {
+   "hwrt:train": 1905,
+   "hwrt:test": 234,
+   "detexify:train": 268,
+   "detexify:test": 23
+  },
+  "\\gamma": {
+   "hwrt:train": 1031,
+   "hwrt:test": 109,
+   "detexify:train": 188,
+   "detexify:test": 23
+  },
+  "\\ge": {
+   "hwrt:train": 1063,
+   "hwrt:test": 107,
+   "detexify:train": 236,
+   "detexify:test": 24
+  },
+  "\\gg": {
+   "detexify:train": 689,
+   "detexify:test": 64
+  },
+  "\\hbar": {
+   "hwrt:train": 472,
+   "hwrt:test": 47,
+   "detexify:train": 83,
+   "detexify:test": 13
+  },
+  "\\hookrightarrow": {
+   "hwrt:train": 603,
+   "hwrt:test": 64,
+   "detexify:train": 133,
+   "detexify:test": 14
+  },
+  "\\iff": {
+   "hwrt:train": 221,
+   "hwrt:test": 19,
+   "detexify:train": 35,
+   "detexify:test": 4
+  },
+  "\\iint": {
+   "detexify:train": 236,
+   "detexify:test": 20
+  },
+  "\\in": {
+   "hwrt:train": 2075,
+   "hwrt:test": 221,
+   "detexify:train": 272,
+   "detexify:test": 30
+  },
+  "\\infty": {
+   "hwrt:train": 2611,
+   "hwrt:test": 303,
+   "detexify:train": 378,
+   "detexify:test": 43
+  },
+  "\\int": {
+   "hwrt:train": 3138,
+   "hwrt:test": 376,
+   "detexify:test": 81,
+   "detexify:train": 626
+  },
+  "\\iota": {
+   "hwrt:train": 135,
+   "hwrt:test": 21,
+   "detexify:train": 18
+  },
+  "\\kappa": {
+   "hwrt:train": 350,
+   "hwrt:test": 44,
+   "detexify:train": 54,
+   "detexify:test": 5
+  },
+  "\\lambda": {
+   "hwrt:train": 910,
+   "hwrt:test": 86,
+   "detexify:train": 173,
+   "detexify:test": 18
+  },
+  "\\langle": {
+   "hwrt:train": 691,
+   "hwrt:test": 71,
+   "detexify:test": 18,
+   "detexify:train": 159
+  },
+  "\\lceil": {
+   "hwrt:train": 312,
+   "hwrt:test": 35,
+   "detexify:test": 10,
+   "detexify:train": 73
+  },
+  "\\le": {
+   "hwrt:train": 1334,
+   "hwrt:test": 118,
+   "detexify:train": 235,
+   "detexify:test": 29
+  },
+  "\\leftarrow": {
+   "hwrt:train": 184,
+   "hwrt:test": 25,
+   "detexify:train": 35,
+   "detexify:test": 2
+  },
+  "\\leftrightarrow": {
+   "hwrt:train": 468,
+   "hwrt:test": 37,
+   "detexify:train": 81,
+   "detexify:test": 13
+  },
+  "\\lfloor": {
+   "hwrt:train": 384,
+   "hwrt:test": 36,
+   "detexify:train": 79,
+   "detexify:test": 16
+  },
+  "\\ll": {
+   "detexify:test": 103,
+   "detexify:train": 937
+  },
+  "\\longrightarrow": {
+   "hwrt:train": 220,
+   "hwrt:test": 23,
+   "detexify:train": 48,
+   "detexify:test": 4
+  },
+  "\\mapsto": {
+   "hwrt:train": 815,
+   "hwrt:test": 100,
+   "detexify:train": 155,
+   "detexify:test": 23
+  },
+  "\\mathbb{A}": {
+   "detexify:train": 47,
+   "detexify:test": 4
+  },
+  "\\mathbb{B}": {
+   "detexify:train": 66,
+   "detexify:test": 4
+  },
+  "\\mathbb{C}": {
+   "hwrt:train": 374,
+   "hwrt:test": 43,
+   "detexify:train": 59,
+   "detexify:test": 16
+  },
+  "\\mathbb{D}": {
+   "detexify:test": 5,
+   "detexify:train": 29
+  },
+  "\\mathbb{E}": {
+   "hwrt:train": 175,
+   "hwrt:test": 28,
+   "detexify:train": 31,
+   "detexify:test": 4
+  },
+  "\\mathbb{F}": {
+   "detexify:train": 60,
+   "detexify:test": 9
+  },
+  "\\mathbb{G}": {
+   "detexify:train": 21,
+   "detexify:test": 1
+  },
+  "\\mathbb{H}": {
+   "hwrt:train": 71,
+   "hwrt:test": 1,
+   "detexify:train": 29,
+   "detexify:test": 5
+  },
+  "\\mathbb{I}": {
+   "detexify:train": 61,
+   "detexify:test": 3
+  },
+  "\\mathbb{J}": {
+   "detexify:train": 4,
+   "detexify:test": 2
+  },
+  "\\mathbb{K}": {
+   "detexify:train": 23,
+   "detexify:test": 4
+  },
+  "\\mathbb{L}": {
+   "detexify:train": 12
+  },
+  "\\mathbb{M}": {
+   "detexify:train": 15,
+   "detexify:test": 1
+  },
+  "\\mathbb{N}": {
+   "hwrt:train": 968,
+   "hwrt:test": 99,
+   "detexify:train": 173,
+   "detexify:test": 22
+  },
+  "\\mathbb{O}": {
+   "detexify:train": 25,
+   "detexify:test": 5
+  },
+  "\\mathbb{P}": {
+   "hwrt:train": 181,
+   "hwrt:test": 17,
+   "detexify:train": 26,
+   "detexify:test": 2
+  },
+  "\\mathbb{Q}": {
+   "hwrt:train": 258,
+   "hwrt:test": 17,
+   "detexify:train": 42,
+   "detexify:test": 3
+  },
+  "\\mathbb{R}": {
+   "hwrt:train": 2197,
+   "hwrt:test": 237,
+   "detexify:train": 385,
+   "detexify:test": 43
+  },
+  "\\mathbb{S}": {
+   "detexify:train": 12,
+   "detexify:test": 2
+  },
+  "\\mathbb{T}": {
+   "detexify:train": 11
+  },
+  "\\mathbb{U}": {
+   "detexify:train": 8
+  },
+  "\\mathbb{V}": {
+   "detexify:train": 17,
+   "detexify:test": 1
+  },
+  "\\mathbb{W}": {
+   "detexify:train": 5,
+   "detexify:test": 1
+  },
+  "\\mathbb{X}": {
+   "detexify:train": 10,
+   "detexify:test": 4
+  },
+  "\\mathbb{Y}": {
+   "detexify:train": 5,
+   "detexify:test": 1
+  },
+  "\\mathbb{Z}": {
+   "hwrt:train": 969,
+   "hwrt:test": 105,
+   "detexify:train": 192,
+   "detexify:test": 14
+  },
+  "\\models": {
+   "hwrt:train": 424,
+   "hwrt:test": 50,
+   "detexify:train": 56,
+   "detexify:test": 3
+  },
+  "\\mp": {
+   "hwrt:train": 102,
+   "hwrt:test": 13,
+   "detexify:train": 14,
+   "detexify:test": 3
+  },
+  "\\mu": {
+   "hwrt:train": 1036,
+   "hwrt:test": 111,
+   "detexify:train": 165,
+   "detexify:test": 20
+  },
+  "\\nabla": {
+   "hwrt:train": 1083,
+   "hwrt:test": 134,
+   "detexify:train": 231,
+   "detexify:test": 25
+  },
+  "\\ne": {
+   "hwrt:train": 1393,
+   "hwrt:test": 134,
+   "detexify:train": 293,
+   "detexify:test": 28
+  },
+  "\\neg": {
+   "hwrt:train": 758,
+   "hwrt:test": 85,
+   "detexify:train": 126,
+   "detexify:test": 17
+  },
+  "\\ni": {
+   "hwrt:train": 439,
+   "hwrt:test": 50,
+   "detexify:train": 84,
+   "detexify:test": 8
+  },
+  "\\notin": {
+   "hwrt:train": 1189,
+   "hwrt:test": 117,
+   "detexify:train": 234,
+   "detexify:test": 30
+  },
+  "\\nu": {
+   "hwrt:train": 346,
+   "hwrt:test": 45,
+   "detexify:train": 73,
+   "detexify:test": 8
+  },
+  "\\odot": {
+   "hwrt:train": 452,
+   "hwrt:test": 34,
+   "detexify:train": 62,
+   "detexify:test": 4
+  },
+  "\\oint": {
+   "hwrt:train": 1081,
+   "hwrt:test": 105,
+   "detexify:train": 204,
+   "detexify:test": 19
+  },
+  "\\omega": {
+   "hwrt:train": 570,
+   "hwrt:test": 61,
+   "detexify:test": 15,
+   "detexify:train": 106
+  },
+  "\\ominus": {
+   "hwrt:train": 91,
+   "hwrt:test": 10,
+   "detexify:train": 19,
+   "detexify:test": 3
+  },
+  "\\oplus": {
+   "hwrt:train": 1192,
+   "hwrt:test": 145,
+   "detexify:train": 239,
+   "detexify:test": 28
+  },
+  "\\otimes": {
+   "hwrt:train": 988,
+   "hwrt:test": 88,
+   "detexify:train": 186,
+   "detexify:test": 10
+  },
+  "\\partial": {
+   "hwrt:train": 2182,
+   "hwrt:test": 231,
+   "detexify:train": 442,
+   "detexify:test": 58
+  },
+  "\\perp": {
+   "hwrt:train": 983,
+   "hwrt:test": 118,
+   "detexify:train": 176,
+   "detexify:test": 22
+  },
+  "\\phi": {
+   "hwrt:train": 615,
+   "hwrt:test": 72,
+   "detexify:train": 112,
+   "detexify:test": 9
+  },
+  "\\pi": {
+   "hwrt:train": 1393,
+   "hwrt:test": 140,
+   "detexify:train": 295,
+   "detexify:test": 34
+  },
+  "\\pm": {
+   "hwrt:train": 1386,
+   "hwrt:test": 142,
+   "detexify:train": 633,
+   "detexify:test": 74
+  },
+  "\\prime": {
+   "hwrt:train": 130,
+   "hwrt:test": 17,
+   "detexify:train": 48,
+   "detexify:test": 5
+  },
+  "\\prod": {
+   "hwrt:train": 1000,
+   "hwrt:test": 112,
+   "detexify:train": 173,
+   "detexify:test": 15
+  },
+  "\\propto": {
+   "hwrt:train": 1244,
+   "hwrt:test": 141,
+   "detexify:train": 259,
+   "detexify:test": 23
+  },
+  "\\psi": {
+   "hwrt:train": 490,
+   "hwrt:test": 72,
+   "detexify:train": 100,
+   "detexify:test": 9
+  },
+  "\\rangle": {
+   "hwrt:train": 140,
+   "hwrt:test": 19,
+   "detexify:test": 9,
+   "detexify:train": 38
+  },
+  "\\rceil": {
+   "hwrt:train": 170,
+   "hwrt:test": 5,
+   "detexify:test": 1,
+   "detexify:train": 17
+  },
+  "\\rfloor": {
+   "hwrt:train": 141,
+   "hwrt:test": 6,
+   "detexify:train": 13,
+   "detexify:test": 4
+  },
+  "\\rho": {
+   "hwrt:train": 825,
+   "hwrt:test": 89,
+   "detexify:test": 19,
+   "detexify:train": 177
+  },
+  "\\rightarrow": {
+   "hwrt:train": 952,
+   "hwrt:test": 114,
+   "detexify:train": 199,
+   "detexify:test": 19
+  },
+  "\\rightleftharpoons": {
+   "hwrt:train": 186,
+   "hwrt:test": 23,
+   "detexify:test": 5,
+   "detexify:train": 38
+  },
+  "\\sigma": {
+   "hwrt:train": 1015,
+   "hwrt:test": 108,
+   "detexify:train": 213,
+   "detexify:test": 25
+  },
+  "\\sim": {
+   "hwrt:train": 1793,
+   "hwrt:test": 215,
+   "detexify:train": 372,
+   "detexify:test": 41
+  },
+  "\\simeq": {
+   "hwrt:train": 790,
+   "hwrt:test": 90,
+   "detexify:train": 190,
+   "detexify:test": 24
+  },
+  "\\sqrt": {
+   "hwrt:train": 884,
+   "hwrt:test": 94,
+   "detexify:train": 178,
+   "detexify:test": 17
+  },
+  "\\sqsubseteq": {
+   "hwrt:train": 246,
+   "hwrt:test": 42,
+   "detexify:train": 57,
+   "detexify:test": 5
+  },
+  "\\subset": {
+   "hwrt:train": 718,
+   "hwrt:test": 54,
+   "detexify:train": 142,
+   "detexify:test": 17
+  },
+  "\\subseteq": {
+   "hwrt:train": 1423,
+   "hwrt:test": 153,
+   "detexify:train": 313,
+   "detexify:test": 34
+  },
+  "\\subsetneq": {
+   "hwrt:train": 218,
+   "hwrt:test": 21,
+   "detexify:train": 54,
+   "detexify:test": 8
+  },
+  "\\sum": {
+   "hwrt:train": 3078,
+   "hwrt:test": 322,
+   "detexify:train": 645,
+   "detexify:test": 73
+  },
+  "\\supset": {
+   "hwrt:train": 369,
+   "hwrt:test": 42,
+   "detexify:train": 65,
+   "detexify:test": 11
+  },
+  "\\supseteq": {
+   "hwrt:train": 356,
+   "hwrt:test": 48,
+   "detexify:train": 52,
+   "detexify:test": 7
+  },
+  "\\tau": {
+   "hwrt:train": 386,
+   "hwrt:test": 38,
+   "detexify:train": 57,
+   "detexify:test": 13
+  },
+  "\\theta": {
+   "hwrt:train": 583,
+   "hwrt:test": 68,
+   "detexify:test": 10,
+   "detexify:train": 66
+  },
+  "\\times": {
+   "hwrt:train": 1384,
+   "hwrt:test": 125,
+   "detexify:train": 678,
+   "detexify:test": 61
+  },
+  "\\top": {
+   "hwrt:train": 309,
+   "hwrt:test": 27,
+   "detexify:train": 58,
+   "detexify:test": 13
+  },
+  "\\triangle": {
+   "hwrt:train": 389,
+   "hwrt:test": 39,
+   "detexify:train": 75,
+   "detexify:test": 8
+  },
+  "\\triangleleft": {
+   "hwrt:train": 118,
+   "hwrt:test": 15,
+   "detexify:train": 25,
+   "detexify:test": 1
+  },
+  "\\triangleq": {
+   "hwrt:train": 519,
+   "hwrt:test": 50,
+   "detexify:train": 86,
+   "detexify:test": 8
+  },
+  "\\upsilon": {
+   "detexify:train": 71,
+   "detexify:test": 11
+  },
+  "\\varphi": {
+   "hwrt:train": 1382,
+   "hwrt:test": 140,
+   "detexify:train": 268,
+   "detexify:test": 26
+  },
+  "\\varpi": {
+   "hwrt:train": 129,
+   "hwrt:test": 17,
+   "detexify:train": 20,
+   "detexify:test": 3
+  },
+  "\\varsigma": {
+   "detexify:train": 92,
+   "detexify:test": 12
+  },
+  "\\vartheta": {
+   "hwrt:train": 256,
+   "hwrt:test": 26,
+   "detexify:train": 70,
+   "detexify:test": 8
+  },
+  "\\vdash": {
+   "hwrt:train": 959,
+   "hwrt:test": 109,
+   "detexify:train": 184,
+   "detexify:test": 26
+  },
+  "\\vdots": {
+   "hwrt:train": 382,
+   "hwrt:test": 26,
+   "detexify:train": 63,
+   "detexify:test": 7
+  },
+  "\\vee": {
+   "hwrt:train": 781,
+   "hwrt:test": 80,
+   "detexify:train": 144,
+   "detexify:test": 17
+  },
+  "\\wedge": {
+   "hwrt:train": 1307,
+   "hwrt:test": 145,
+   "detexify:train": 302,
+   "detexify:test": 27
+  },
+  "\\xi": {
+   "hwrt:train": 2351,
+   "hwrt:test": 216,
+   "detexify:train": 313,
+   "detexify:test": 36
+  },
+  "\\zeta": {
+   "hwrt:train": 787,
+   "hwrt:test": 85,
+   "detexify:train": 122,
+   "detexify:test": 19
+  },
+  "\\{": {
+   "hwrt:train": 1039,
+   "hwrt:test": 97,
+   "detexify:test": 73,
+   "detexify:train": 638
+  },
+  "\\|": {
+   "hwrt:train": 347,
+   "hwrt:test": 23,
+   "detexify:train": 49,
+   "detexify:test": 8
+  },
+  "\\}": {
+   "hwrt:train": 305,
+   "hwrt:test": 16,
+   "detexify:train": 117,
+   "detexify:test": 13
+  },
+  "]": {
+   "hwrt:train": 248,
+   "hwrt:test": 11,
+   "detexify:train": 26,
+   "detexify:test": 2
+  },
+  "^": {
+   "detexify:train": 368,
+   "detexify:test": 39
+  },
+  "a": {
+   "hwrt:train": 83,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "b": {
+   "hwrt:train": 54,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "c": {
+   "hwrt:train": 57,
+   "hwrt:test": 10,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "d": {
+   "hwrt:train": 55,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "e": {
+   "hwrt:train": 59,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "f": {
+   "hwrt:train": 60,
+   "hwrt:test": 6,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "g": {
+   "hwrt:train": 53,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "h": {
+   "hwrt:train": 53,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "i": {
+   "hwrt:train": 56,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "j": {
+   "hwrt:train": 51,
+   "hwrt:test": 2,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "k": {
+   "hwrt:train": 52,
+   "hwrt:test": 6,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "l": {
+   "hwrt:train": 52,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "m": {
+   "hwrt:train": 51,
+   "hwrt:test": 6,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "n": {
+   "hwrt:train": 57,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "o": {
+   "hwrt:train": 54,
+   "hwrt:test": 8,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "p": {
+   "hwrt:train": 52,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "q": {
+   "hwrt:train": 62,
+   "hwrt:test": 7,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "r": {
+   "hwrt:train": 58,
+   "hwrt:test": 3,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "s": {
+   "hwrt:train": 51,
+   "hwrt:test": 8,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "t": {
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "u": {
+   "hwrt:train": 52,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "v": {
+   "hwrt:train": 59,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "w": {
+   "hwrt:train": 50,
+   "hwrt:test": 6,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "x": {
+   "hwrt:train": 61,
+   "hwrt:test": 5,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "y": {
+   "hwrt:train": 54,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "z": {
+   "hwrt:train": 56,
+   "hwrt:test": 4,
+   "uji2:train": 80,
+   "uji2:test": 40
+  },
+  "|": {
+   "hwrt:train": 770,
+   "hwrt:test": 77,
+   "detexify:train": 274,
+   "detexify:test": 31
+  }
+ },
+ "dropped_labels_top": [
+  [
+   "hwrt:\\square",
+   2179
+  ],
+  [
+   "detexify:\\Smiley",
+   1252
+  ],
+  [
+   "detexify:\\MVAt",
+   1238
+  ],
+  [
+   "detexify:\\smiley",
+   996
+  ],
+  [
+   "hwrt:\\mathbb{1}",
+   948
+  ],
+  [
+   "hwrt:\\heartsuit",
+   910
+  ],
+  [
+   "hwrt:\\ell",
+   903
+  ],
+  [
+   "hwrt:\\checkmark",
+   875
+  ],
+  [
+   "hwrt:\\mathcal{O}",
+   867
+  ],
+  [
+   "hwrt:\\mathscr{L}",
+   804
+  ],
+  [
+   "hwrt:\\lesssim",
+   773
+  ],
+  [
+   "hwrt:\\llbracket",
+   773
+  ],
+  [
+   "hwrt:\\therefore",
+   762
+  ],
+  [
+   "hwrt:\\AA",
+   758
+  ],
+  [
+   "hwrt:\\mathcal{L}",
+   743
+  ],
+  [
+   "hwrt:\\bot",
+   733
+  ],
+  [
+   "hwrt:\\gtrsim",
+   641
+  ],
+  [
+   "hwrt:\\leadsto",
+   624
+  ],
+  [
+   "detexify:\\Heart",
+   613
+  ],
+  [
+   "detexify:!`",
+   599
+  ],
+  [
+   "detexify:\\bigstar",
+   578
+  ],
+  [
+   "hwrt:\\lightning",
+   549
+  ],
+  [
+   "hwrt:\\prec",
+   523
+  ],
+  [
+   "detexify:\\uppi",
+   517
+  ],
+  [
+   "detexify:\\upvarphi",
+   491
+  ],
+  [
+   "detexify:\\upalpha",
+   487
+  ],
+  [
+   "detexify:\\Bat",
+   484
+  ],
+  [
+   "hwrt:\\vDash",
+   453
+  ],
+  [
+   "detexify:\\textesh",
+   441
+  ],
+  [
+   "detexify:\\textregistered",
+   420
+  ],
+  [
+   "hwrt:\\twoheadrightarrow",
+   415
+  ],
+  [
+   "detexify:\\textasciitilde",
+   403
+  ],
+  [
+   "detexify:\\EUR",
+   403
+  ],
+  [
+   "hwrt:\\blacksquare",
+   402
+  ],
+  [
+   "hwrt:\\ddots",
+   399
+  ],
+  [
+   "hwrt:\\mathcal{F}",
+   393
+  ],
+  [
+   "hwrt:\\$",
+   387
+  ],
+  [
+   "hwrt:\\not\\equiv",
+   383
+  ],
+  [
+   "hwrt:\\male",
+   380
+  ],
+  [
+   "detexify:\\textdegree",
+   377
+  ],
+  [
+   "detexify:\\square",
+   365
+  ],
+  [
+   "hwrt:\\succ",
+   362
+  ],
+  [
+   "hwrt:\\mathcal{P}",
+   362
+  ],
+  [
+   "hwrt:\\parallel",
+   359
+  ],
+  [
+   "hwrt:\\mathcal{A}",
+   359
+  ],
+  [
+   "hwrt:\\wp",
+   356
+  ],
+  [
+   "hwrt:\\nmid",
+   348
+  ],
+  [
+   "hwrt:\\S",
+   345
+  ],
+  [
+   "detexify:\\textepsilon",
+   337
+  ],
+  [
+   "detexify:\\upxi",
+   336
+  ],
+  [
+   "hwrt:\\mathcal{N}",
+   330
+  ],
+  [
+   "hwrt:\\ohm",
+   330
+  ],
+  [
+   "hwrt:\\celsius",
+   329
+  ],
+  [
+   "detexify:\\textsection",
+   324
+  ],
+  [
+   "hwrt:\\oiint",
+   320
+  ],
+  [
+   "hwrt:\\o",
+   314
+  ],
+  [
+   "hwrt:\\nexists",
+   312
+  ],
+  [
+   "hwrt:\\mathds{1}",
+   311
+  ],
+  [
+   "detexify:\\textdollaroldstyle",
+   306
+  ],
+  [
+   "hwrt:\\astrosun",
+   298
+  ]
+ ],
+ "mw_tokens_without_samples": [
+  " ",
+  "&",
+  "=",
+  "\\\\",
+  "\\begin{matrix}",
+  "\\dot",
+  "\\end{matrix}",
+  "\\frac",
+  "\\hat",
+  "\\mathbb",
+  "\\not",
+  "\\overline",
+  "\\tilde",
+  "\\underline",
+  "\\vec",
+  "_",
+  "{",
+  "}"
+ ]
+}

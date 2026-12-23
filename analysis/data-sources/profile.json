@@ -1,0 +1,454 @@
+{
+ "hwrt": {
+  "symbols": 369,
+  "train": {
+   "header": [
+    "symbol_id",
+    "user_id",
+    "data",
+    "user_agent"
+   ],
+   "rows": 151159,
+   "unparseable": 0,
+   "users": 463,
+   "top_user_share": 0.9148,
+   "samples_per_user": {
+    "min": 1,
+    "p50": 1,
+    "p95": 105,
+    "p99": 429,
+    "max": 138285
+   },
+   "distinct_user_agents": 180,
+   "device_family": {
+    "empty": 138373,
+    "windows": 5110,
+    "android": 3839,
+    "linux": 2293,
+    "mac": 1086,
+    "ipad/iphone": 354,
+    "overig": 104
+   },
+   "samples_per_symbol": {
+    "min": 45,
+    "p50": 200,
+    "p95": 1374,
+    "p99": 2341,
+    "max": 3162
+   },
+   "top_symbols": [
+    [
+     "\\int",
+     3162
+    ],
+    [
+     "\\sum",
+     3060
+    ],
+    [
+     "\\infty",
+     2622
+    ],
+    [
+     "\\alpha",
+     2341
+    ],
+    [
+     "\\xi",
+     2310
+    ],
+    [
+     "\\equiv",
+     2266
+    ],
+    [
+     "\\partial",
+     2172
+    ],
+    [
+     "\\mathds{R}",
+     2139
+    ]
+   ],
+   "geometry": {
+    "n_strokes": {
+     "min": 1,
+     "p50": 2,
+     "p95": 4,
+     "p99": 5,
+     "max": 43
+    },
+    "n_points": {
+     "min": 1,
+     "p50": 125,
+     "p95": 353,
+     "p99": 549,
+     "max": 1475
+    },
+    "width": {
+     "min": 0,
+     "p50": 143,
+     "p95": 278.0,
+     "p99": 330,
+     "max": 493.0
+    },
+    "height": {
+     "min": 0,
+     "p50": 154.0000000000004,
+     "p95": 289,
+     "p99": 335,
+     "max": 860
+    },
+    "duration_ms": {
+     "min": 0,
+     "p50": 2487,
+     "p95": 8891,
+     "p99": 24606,
+     "max": 378864471
+    },
+    "empty": 0,
+    "time_not_monotonic": 176,
+    "single_point_strokes": 10864
+   }
+  },
+  "test": {
+   "header": [
+    "symbol_id",
+    "user_id",
+    "data",
+    "user_agent"
+   ],
+   "rows": 17074,
+   "unparseable": 0,
+   "users": 118,
+   "top_user_share": 0.9116,
+   "samples_per_user": {
+    "min": 1,
+    "p50": 3,
+    "p95": 54,
+    "p99": 421,
+    "max": 15564
+   },
+   "distinct_user_agents": 74,
+   "device_family": {
+    "empty": 15574,
+    "windows": 597,
+    "android": 469,
+    "linux": 255,
+    "mac": 137,
+    "ipad/iphone": 42
+   },
+   "samples_per_symbol": {
+    "min": 6,
+    "p50": 23,
+    "p95": 153,
+    "p99": 260,
+    "max": 352
+   },
+   "top_symbols": [
+    [
+     "\\int",
+     352
+    ],
+    [
+     "\\sum",
+     340
+    ],
+    [
+     "\\infty",
+     292
+    ],
+    [
+     "\\alpha",
+     260
+    ],
+    [
+     "\\xi",
+     257
+    ],
+    [
+     "\\equiv",
+     252
+    ],
+    [
+     "\\partial",
+     241
+    ],
+    [
+     "\\mathds{R}",
+     239
+    ]
+   ],
+   "geometry": {
+    "n_strokes": {
+     "min": 1,
+     "p50": 2,
+     "p95": 4,
+     "p99": 5,
+     "max": 40
+    },
+    "n_points": {
+     "min": 1,
+     "p50": 125,
+     "p95": 349,
+     "p99": 532,
+     "max": 1456
+    },
+    "width": {
+     "min": 0,
+     "p50": 142,
+     "p95": 277,
+     "p99": 330,
+     "max": 426
+    },
+    "height": {
+     "min": 0,
+     "p50": 154.0,
+     "p95": 288.0000000000004,
+     "p99": 334,
+     "max": 403
+    },
+    "duration_ms": {
+     "min": 0,
+     "p50": 2474,
+     "p95": 8629,
+     "p99": 23888,
+     "max": 49275181
+    },
+    "empty": 0,
+    "time_not_monotonic": 17,
+    "single_point_strokes": 1138
+   }
+  },
+  "users_in_both_splits": 103,
+  "exact_duplicate_shapes_within_hwrt": 744
+ },
+ "detexify": {
+  "copy_header": "COPY samples (id, key, strokes) FROM stdin;",
+  "rows": 210454,
+  "unparseable": 0,
+  "symbols_in_json": 1098,
+  "symbols_with_samples": 1098,
+  "keys_not_in_json": 0,
+  "packages": [
+   [
+    "amssymb",
+    290
+   ],
+   [
+    "latex2e",
+    283
+   ],
+   [
+    "tipa",
+    164
+   ],
+   [
+    "textcomp",
+    80
+   ],
+   [
+    "wasysym",
+    65
+   ],
+   [
+    "marvosym",
+    55
+   ],
+   [
+    "upgreek",
+    40
+   ],
+   [
+    "stmaryrd",
+    33
+   ],
+   [
+    "dsfont",
+    29
+   ],
+   [
+    "mathrsfs",
+    26
+   ]
+  ],
+  "mode_split": {
+   "text": 29839,
+   "math": 180615
+  },
+  "samples_per_symbol": {
+   "min": 4,
+   "p50": 57,
+   "p95": 969,
+   "p99": 1891,
+   "max": 3937
+  },
+  "top_symbols": [
+   [
+    "\\int",
+    3937
+   ],
+   [
+    "\\sum",
+    3877
+   ],
+   [
+    "\\alpha",
+    2544
+   ],
+   [
+    "\\equiv",
+    2452
+   ],
+   [
+    "\\partial",
+    2444
+   ],
+   [
+    "\\mathds{R}",
+    2288
+   ],
+   [
+    "\\approx",
+    2196
+   ],
+   [
+    "\\infty",
+    2159
+   ]
+  ],
+  "geometry": {
+   "n_strokes": {
+    "min": 1,
+    "p50": 2,
+    "p95": 4,
+    "p99": 4,
+    "max": 10
+   },
+   "n_points": {
+    "min": 1,
+    "p50": 129,
+    "p95": 348,
+    "p99": 537,
+    "max": 1000
+   },
+   "width": {
+    "min": 0,
+    "p50": 143,
+    "p95": 279,
+    "p99": 331.0,
+    "max": 444
+   },
+   "height": {
+    "min": 0,
+    "p50": 155.0,
+    "p95": 288.9999999999999,
+    "p99": 333.9999999999999,
+    "max": 401
+   },
+   "duration_ms": {
+    "min": 0,
+    "p50": 2544,
+    "p95": 8232,
+    "p99": 19188,
+    "max": 378864471
+   },
+   "empty": 0,
+   "time_not_monotonic": 292,
+   "single_point_strokes": 11866
+  },
+  "exact_duplicate_shapes_within_detexify": 468,
+  "samples_identical_to_an_hwrt_sample": 126856
+ },
+ "uji_v2": {
+  "samples": 11640,
+  "classes": 97,
+  "writers": 60,
+  "split": {
+   "trn": 7760,
+   "tst": 3880
+  },
+  "samples_per_class": {
+   "min": 120,
+   "p50": 120,
+   "p95": 120,
+   "p99": 120,
+   "max": 120
+  },
+  "geometry_units_0.01mm": {
+   "n_strokes": {
+    "min": 1,
+    "p50": 1,
+    "p95": 3,
+    "p99": 4,
+    "max": 5
+   },
+   "n_points": {
+    "min": 5,
+    "p50": 55,
+    "p95": 106,
+    "p99": 156,
+    "max": 392
+   },
+   "width": {
+    "min": 0,
+    "p50": 525,
+    "p95": 930,
+    "p99": 1185,
+    "max": 2245
+   },
+   "height": {
+    "min": 0,
+    "p50": 750,
+    "p95": 1379,
+    "p99": 1722,
+    "max": 2675
+   },
+   "duration_ms": null,
+   "empty": 0,
+   "time_not_monotonic": 0,
+   "single_point_strokes": 1
+  }
+ },
+ "uji_v1": {
+  "segments": 1364,
+  "files": 11,
+  "dt_values": {
+   "100": 1854
+  },
+  "geometry": {
+   "n_strokes": {
+    "min": 1,
+    "p50": 1,
+    "p95": 2,
+    "p99": 3,
+    "max": 3
+   },
+   "n_points": {
+    "min": 15,
+    "p50": 52,
+    "p95": 89,
+    "p99": 117,
+    "max": 155
+   },
+   "width": {
+    "min": 49,
+    "p50": 435,
+    "p95": 692,
+    "p99": 805,
+    "max": 1040
+   },
+   "height": {
+    "min": 161,
+    "p50": 588,
+    "p95": 1057,
+    "p99": 1268,
+    "max": 1843
+   },
+   "duration_ms": null,
+   "empty": 0,
+   "time_not_monotonic": 0,
+   "single_point_strokes": 0
+  }
+ }
+}

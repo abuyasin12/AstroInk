@@ -1,0 +1,20 @@
+{
+  "name": "asterink-api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AsterInk handwriting recognition API: mathematics and text, candidates with percentages, recognised/edited/accepted text per profile",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

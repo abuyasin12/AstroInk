@@ -1,0 +1,17 @@
+{
+ "args": {
+  "\\dot": 1,
+  "\\frac": 2,
+  "^": 1,
+  "\\sqrt": 1,
+  "_": 1,
+  "\\hat": 1,
+  "\\underline": 1,
+  "\\overline": 1,
+  "\\tilde": 1,
+  "\\vec": 1
+ },
+ "optional": [
+  "\\sqrt"
+ ]
+}

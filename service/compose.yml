@@ -1,0 +1,39 @@
+# Recognition API + own PostgreSQL. Secrets in .env next to this file (not in git):
+#   POSTGRES_PASSWORD=...   API_KEYS=client=<sha256 hex of the key>   ALLOWED_ORIGINS=https://...
+#   MODELS_DIR_HOST=/opt/asterink-ink/models   API_PORT=127.0.0.1:8095
+services:
+  asterink-ink-api:
+    build: { context: .., dockerfile: service/Dockerfile }
+    image: asterink-api:${API_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://asterink:${POSTGRES_PASSWORD}@db:5432/asterink
+      MODELS_DIR: /models
+      API_KEYS: ${API_KEYS}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      THREADS: ${THREADS:-2}
+      CONCURRENCY: ${CONCURRENCY:-2}
+      PRELOAD: ${PRELOAD:-}
+      DEMO_PER_MINUTE: ${DEMO_PER_MINUTE:-30}
+    volumes:
+      - ${MODELS_DIR_HOST:?set MODELS_DIR_HOST}:/models:ro
+    ports:
+      - ${API_PORT:-127.0.0.1:8095}:8080
+    depends_on: [db]
+    cpus: ${API_CPUS:-4}
+    mem_limit: ${API_MEM:-4g}
+    ulimits: { core: 0 }
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: asterink
+      POSTGRES_DB: asterink
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    cpus: 1
+    mem_limit: 1g
+    ulimits: { core: 0 }
+volumes:
+  db:

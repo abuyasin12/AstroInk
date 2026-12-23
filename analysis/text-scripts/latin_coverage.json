@@ -1,0 +1,3026 @@
+{
+ "sources": {
+  "uji_v2_samples": 11640,
+  "bank_single_char_samples": 11278
+ },
+ "languages": {
+  "en": {
+   "needed": 73,
+   "with_samples": 73,
+   "composable_from_base_plus_diacritic": "",
+   "no_source": "",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    }
+   ]
+  },
+  "ms": {
+   "needed": 73,
+   "with_samples": 73,
+   "composable_from_base_plus_diacritic": "",
+   "no_source": "",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    }
+   ]
+  },
+  "id": {
+   "needed": 73,
+   "with_samples": 73,
+   "composable_from_base_plus_diacritic": "",
+   "no_source": "",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    }
+   ]
+  },
+  "nl": {
+   "needed": 91,
+   "with_samples": 83,
+   "composable_from_base_plus_diacritic": "ÈËÏÖèëïö",
+   "no_source": "",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "Á",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "È",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "É",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ë",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ï",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ó",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ö",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ú",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "á",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "è",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "é",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ë",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ï",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ó",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ö",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ú",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    }
+   ]
+  },
+  "es": {
+   "needed": 89,
+   "with_samples": 89,
+   "composable_from_base_plus_diacritic": "",
+   "no_source": "",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "Á",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "É",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Í",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ñ",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ó",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ú",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "á",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "é",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "í",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ñ",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ó",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ú",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    },
+    {
+     "char": "¿",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "¡",
+     "uji": 120,
+     "bank": 0
+    }
+   ]
+  },
+  "fr": {
+   "needed": 107,
+   "with_samples": 77,
+   "composable_from_base_plus_diacritic": "ÀÂÇÈÊËÎÏÔÙÛàâçèêëîïôùûÿŸ",
+   "no_source": "ÆæŒœ«»",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "À",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Â",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Æ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ç",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "È",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "É",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ê",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ë",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Î",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ï",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ô",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ù",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Û",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "à",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "â",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "æ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ç",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "è",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "é",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ê",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ë",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "î",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ï",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ô",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ù",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "û",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ÿ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Œ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "œ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ÿ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    },
+    {
+     "char": "«",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "»",
+     "uji": 0,
+     "bank": 0
+    }
+   ]
+  },
+  "tr": {
+   "needed": 85,
+   "with_samples": 75,
+   "composable_from_base_plus_diacritic": "ÇÖçöĞğİŞş",
+   "no_source": "ı",
+   "min_samples_letters": 120,
+   "chars": [
+    {
+     "char": "A",
+     "uji": 120,
+     "bank": 159
+    },
+    {
+     "char": "B",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "C",
+     "uji": 120,
+     "bank": 134
+    },
+    {
+     "char": "D",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "E",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "F",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "G",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "H",
+     "uji": 120,
+     "bank": 64
+    },
+    {
+     "char": "I",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "J",
+     "uji": 120,
+     "bank": 104
+    },
+    {
+     "char": "K",
+     "uji": 120,
+     "bank": 96
+    },
+    {
+     "char": "L",
+     "uji": 120,
+     "bank": 111
+    },
+    {
+     "char": "M",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "N",
+     "uji": 120,
+     "bank": 105
+    },
+    {
+     "char": "O",
+     "uji": 120,
+     "bank": 84
+    },
+    {
+     "char": "P",
+     "uji": 120,
+     "bank": 72
+    },
+    {
+     "char": "Q",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "R",
+     "uji": 120,
+     "bank": 83
+    },
+    {
+     "char": "S",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "T",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "U",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "V",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "W",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "X",
+     "uji": 120,
+     "bank": 54
+    },
+    {
+     "char": "Y",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "Z",
+     "uji": 120,
+     "bank": 65
+    },
+    {
+     "char": "a",
+     "uji": 120,
+     "bank": 86
+    },
+    {
+     "char": "b",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "c",
+     "uji": 120,
+     "bank": 67
+    },
+    {
+     "char": "d",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "e",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "f",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "g",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "h",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "i",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "j",
+     "uji": 120,
+     "bank": 53
+    },
+    {
+     "char": "k",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "l",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "m",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "n",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "o",
+     "uji": 120,
+     "bank": 62
+    },
+    {
+     "char": "p",
+     "uji": 120,
+     "bank": 55
+    },
+    {
+     "char": "q",
+     "uji": 120,
+     "bank": 69
+    },
+    {
+     "char": "r",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "s",
+     "uji": 120,
+     "bank": 59
+    },
+    {
+     "char": "t",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "u",
+     "uji": 120,
+     "bank": 57
+    },
+    {
+     "char": "v",
+     "uji": 120,
+     "bank": 63
+    },
+    {
+     "char": "w",
+     "uji": 120,
+     "bank": 56
+    },
+    {
+     "char": "x",
+     "uji": 120,
+     "bank": 66
+    },
+    {
+     "char": "y",
+     "uji": 120,
+     "bank": 58
+    },
+    {
+     "char": "z",
+     "uji": 120,
+     "bank": 60
+    },
+    {
+     "char": "Ç",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ö",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "ç",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ö",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ü",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "Ğ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ğ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "İ",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ı",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "Ş",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "ş",
+     "uji": 0,
+     "bank": 0
+    },
+    {
+     "char": "0",
+     "uji": 120,
+     "bank": 133
+    },
+    {
+     "char": "1",
+     "uji": 120,
+     "bank": 118
+    },
+    {
+     "char": "2",
+     "uji": 120,
+     "bank": 124
+    },
+    {
+     "char": "3",
+     "uji": 120,
+     "bank": 120
+    },
+    {
+     "char": "4",
+     "uji": 120,
+     "bank": 61
+    },
+    {
+     "char": "5",
+     "uji": 120,
+     "bank": 78
+    },
+    {
+     "char": "6",
+     "uji": 120,
+     "bank": 100
+    },
+    {
+     "char": "7",
+     "uji": 120,
+     "bank": 75
+    },
+    {
+     "char": "8",
+     "uji": 120,
+     "bank": 121
+    },
+    {
+     "char": "9",
+     "uji": 120,
+     "bank": 90
+    },
+    {
+     "char": ".",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ",",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ";",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ":",
+     "uji": 120,
+     "bank": 68
+    },
+    {
+     "char": "!",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "?",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "'",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "\"",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "(",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": ")",
+     "uji": 120,
+     "bank": 0
+    },
+    {
+     "char": "-",
+     "uji": 120,
+     "bank": 160
+    }
+   ]
+  }
+ }
+}

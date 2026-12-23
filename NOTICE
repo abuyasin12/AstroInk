@@ -1,0 +1,35 @@
+AsterInk
+Copyright 2026 Ahmed Fadallah
+
+Required Notice: Copyright 2026 Ahmed Fadallah
+
+Original AsterInk code is licensed under the PolyForm Noncommercial License 1.0.0
+(see LICENSE): free for non-commercial use; commercial use is not allowed. AsterInk model weights are licensed under
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, see
+LICENSE-MODELS); the terms of their training data also apply.
+The third-party portions identified below retain their Apache-2.0 terms.
+
+Datasets and model weights distributed separately from this repository carry their own
+licenses, stated in their dataset cards and model cards.
+
+Third-party code
+----------------
+
+MathWriting reference code
+Copyright Google LLC
+Source: https://github.com/google-research/google-research/blob/master/mathwriting/mathwriting_code_examples.ipynb
+License: Apache License, Version 2.0 (full text in LICENSES/Apache-2.0.txt).
+Portions: the command regular expression in training/asterink_ml/tokens.py and
+the reference examples in training/tests/test_metrics.py.
+AsterInk changes: integration into a standalone tokenizer, whitespace normalization
+and local metric tests. The rest of the tokenizer is original AsterInk code.
+The MathWriting dataset has separate CC BY-NC-SA 4.0 terms and is not included.
+
+InkSight reference code
+Copyright 2024 Google LLC
+Source: https://github.com/google-research/inksight/blob/main/colab.ipynb
+License: Apache License, Version 2.0 (full text in LICENSES/Apache-2.0.txt).
+Portions: ink-token decoding and image padding in training/scripts/inksight_convert.py.
+AsterInk changes: NumPy stroke output, batch inference and cache conversion.
+InkSight weights and datasets are not included; their release conditions must
+be reviewed separately before using or distributing them.

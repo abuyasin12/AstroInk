@@ -1,0 +1,33 @@
+name: Recognition error
+description: Handwriting that was recognized incorrectly
+labels: [recognition]
+body:
+  - type: input
+    id: expected
+    attributes:
+      label: Intended formula (LaTeX)
+      placeholder: "x_{1}+\\frac{1}{2}"
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Recognized output
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Notation profile
+      options: [standard, nl]
+  - type: textarea
+    id: ink
+    attributes:
+      label: Ink (InkML or JSON strokes)
+      description: Paste the strokes or attach a file. A screenshot alone is not enough to reproduce.
+      render: json
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: License and consent
+      options:
+        - label: I wrote this ink myself, I am 18 or older, and I agree that it may be published under CC BY 4.0 as part of AsterInk test or training data.
+          required: true

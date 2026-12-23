@@ -1,0 +1,6 @@
+{"id": "frac-sqrt-vec", "latex": "\\frac{x^{2}}{\\sqrt{3}}=\\vec{v}"}
+{"id": "nl-log", "latex": "^{2}log(8)=3"}
+{"id": "column-vector", "latex": "(\\begin{matrix}3\\\\ -2\\end{matrix})"}
+{"id": "integral", "latex": "\\int_{0}^{2}(x^{2}+1)dx\\le\\infty"}
+{"id": "overline-hat", "latex": "\\overline{x}+\\hat{y}\\ne\\tilde{z}"}
+{"id": "decimals", "latex": "12.88\\cdot3.5=45.08\\quad12,88"}

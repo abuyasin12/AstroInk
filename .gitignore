@@ -1,0 +1,43 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# Local configuration and credentials (example files may be published)
+.env
+.env.*
+!.env.example
+!.env.*.example
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+.pgpass
+credentials*.json
+# Private notes, contributed handwriting and downloaded text corpora
+/private/
+data/private/
+data/personal/
+data/collected/
+data/lm/
+# Datasets and model weights are published separately
+data/**/*.inkml
+data/**/*.zip
+# Downloaded third-party datasets (see data/README.md for sources and licenses)
+data/raw/
+models/**/*.onnx
+models/**/*.bin
+# Training environments, caches and artifacts (kept out of git)
+.venv/
+__pycache__/
+*.pyc
+runs/
+checkpoints/
+*.pt
+*.safetensors
+data/cache/

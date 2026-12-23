@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Ink</title>
+<meta name="description" content="Herkenning van handgeschreven wiskunde en tekst, met kandidaten en kansen per letter, woord en symbool. Alleen voor testdoeleinden.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232457a6'/%3E%3Cpath d='M7 22c3-9 6-13 8-13s1 9 4 9 3-6 6-8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f7f6f2; --fg: #1b1d22; --muted: #5d6272; --line: #dedbd2; --card: #ffffff;
+  --accent: #2457a6; --accent-soft: #e5edf9; --ink: #1b1d22; --hl: #d9480f; --ok: #2b7a3d; --warn: #9a5b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161b; --fg: #e9e7e2; --muted: #a1a6b3; --line: #2d3039; --card: #1c1f26;
+    --accent: #8fb3ff; --accent-soft: #22304a; --ink: #e9e7e2; --hl: #ff8a50; --ok: #6fcf87; --warn: #e6b04d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 72px; }
+header .brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 10px 0 8px; letter-spacing: -0.015em; }
+h2 { font-size: 1.3rem; margin: 48px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 22px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 8px; }
+nav a, a { color: var(--accent); text-decoration: none; }
+nav a:hover, a:hover { text-decoration: underline; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.wrap { overflow-x: auto; }
+code, pre, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9rem; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+.en { color: var(--muted); }
+.note { color: var(--muted); font-size: .92rem; }
+
+/* try-out */
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.scripts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; border: 0; padding: 0; }
+.scripts legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.scripts label { cursor: pointer; }
+.scripts input { position: absolute; opacity: 0; pointer-events: none; }
+.scripts span { display: inline-block; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.scripts input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.scripts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pad { position: relative; }
+canvas { display: block; width: 100%; height: 240px; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; touch-action: none; cursor: crosshair; }
+.hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; font-size: .95rem; text-align: center; padding: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+button { font: inherit; padding: 7px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.status { color: var(--muted); font-size: .92rem; }
+.status.err { color: var(--hl); }
+.result { margin-top: 16px; }
+.best { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.best .text { font-size: 1.7rem; line-height: 1.3; word-break: break-word; }
+.best math { font-size: 1.7rem; }
+.pct { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; }
+.alts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.alts li { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--bg); }
+.units { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.unit { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); min-width: 64px; }
+.unit .u { font-size: 1.2rem; }
+.unit ol { margin: 4px 0 0; padding: 0; list-style: none; font-size: .85rem; color: var(--muted); }
+.unit:hover, .unit:focus-within, .unit.on { border-color: var(--hl); }
+.chars { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chars .unit { min-width: 0; padding: 4px 7px; }
+.chars .unit .u { font-size: 1rem; }
+.sub { font-weight: 600; font-size: .9rem; margin-top: 14px; }
+.latex { margin-top: 6px; color: var(--muted); }
+select.pick { font: inherit; font-size: 1.15rem; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; max-width: 100%; cursor: pointer; }
+select.pick.char { font-size: 1rem; padding: 2px 4px; }
+select.pick:disabled { cursor: default; opacity: 1; border-color: transparent; background: transparent; -webkit-appearance: none; appearance: none; }
+.cands { margin: 4px 0 0; padding: 0; list-style: none; font-size: .85rem; }
+button.cand { font: inherit; padding: 1px 6px; margin: 1px 0; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; text-align: start; }
+button.cand:hover:not(:disabled) { background: var(--accent-soft); color: var(--fg); }
+button.cand:disabled { cursor: default; }
+.unit.word { min-width: 120px; }
+.small { font-size: .8rem; margin-top: 4px; }
+form.own { display: flex; gap: 6px; margin-top: 6px; }
+form.own input { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); min-width: 0; flex: 1; }
+button.accept { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 600; }
+.done { color: var(--ok); font-weight: 600; }
+/* whiteboard variant */
+.wb-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.wb-tools select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+.wb-lang { font-weight: 600; display: flex; gap: 6px; align-items: center; }
+button.tool.on { background: var(--accent-soft); border-color: var(--accent); }
+canvas.wb-canvas { height: 320px; }
+.wb-card { position: absolute; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: var(--card); border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.15); font-size: .92rem; max-width: calc(100% - 8px); }
+.wb-card select { font: inherit; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+button.yes, button.no { padding: 2px 10px; font-weight: 700; }
+button.yes { color: var(--ok); }
+button.no { color: var(--hl); }
+.wb-card[hidden], .wb-panel[hidden] { display: none; }
+.wb-panel { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 8px 10px; }
+.wb-bar { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.wb-bar + .wb-bar { border-top: 1px solid var(--line); }
+.wb-bar .lbl { color: var(--muted); font-size: .85rem; min-width: 64px; padding-top: 6px; }
+.wb-items { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; flex: 1; min-width: 0; }
+.wb-line { display: flex; flex-wrap: wrap; gap: 6px 10px; width: 100%; }
+.wb-word { display: inline-flex; align-items: center; gap: 2px; border: 1px solid transparent; border-radius: 8px; padding: 1px 2px; }
+.wb-word.sel { border-color: var(--accent); background: var(--accent-soft); }
+.wb-word.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.wb-word.no .chip bdi { text-decoration: line-through; opacity: .6; }
+button.chip { font: inherit; font-size: 1.15rem; padding: 2px 6px; border: 0; background: none; color: var(--fg); border-radius: 6px; }
+button.chip:hover { background: var(--accent-soft); }
+button.chip.low bdi { color: var(--warn); }
+button.chip sup, .wb-opt sup { font-size: .62em; color: var(--muted); margin-inline-start: 1px; }
+button.chip.char { font-size: 1.05rem; padding: 2px 5px; border: 1px solid var(--line); background: var(--card); }
+button.mini { padding: 0 6px; font-size: .85rem; line-height: 1.5; border-radius: 6px; font-weight: 700; }
+button.mini.yes.on { background: var(--ok); color: var(--card); border-color: var(--ok); }
+button.mini.no.on { background: var(--hl); color: var(--card); border-color: var(--hl); }
+.wb-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 8px; border-top: 1px solid var(--line); }
+.wb-pop { position: absolute; z-index: 10; min-width: 160px; max-width: 280px; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 4px; }
+.wb-opt { display: flex; justify-content: space-between; gap: 12px; width: 100%; border: 0; background: none; text-align: start; padding: 4px 8px; font-size: 1rem; }
+.wb-opt:hover, .wb-opt.cur { background: var(--accent-soft); }
+.wb-opt.own { color: var(--muted); font-size: .9rem; }
+.wb-head { font-size: .78rem; color: var(--muted); padding: 6px 8px 2px; border-top: 1px solid var(--line); margin-top: 2px; }
+.wb-pop form.own { padding: 4px; }
+.wb-done { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+.wb-done li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .95rem; }
+.wb-done button { padding: 1px 8px; font-size: .85rem; }
+.attrs dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0; font-size: .92rem; }
+.attrs dt { color: var(--muted); }
+.attrs dd { margin: 0; font-variant-numeric: tabular-nums; }
+.attrs details code { display: block; white-space: pre-wrap; font-size: .78rem; color: var(--muted); }
+.wb-math { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.wb-formula { position: absolute; display: flex; align-items: center; color: var(--ink); white-space: nowrap; }
+.plotbox { margin: 10px 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.plot-svg, .wb-graph { border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: grab; line-height: 0; max-width: 100%; overflow: hidden; }
+.plot-svg svg { max-width: 100%; height: auto; }
+.plot-ctl { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .9rem; }
+.plot-ctl label { display: inline-flex; gap: 6px; align-items: center; }
+.plot-ctl output { min-width: 2.5em; font-variant-numeric: tabular-nums; }
+.plot-sol { flex-basis: 100%; }
+.wb-graphs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.wb-graph { position: absolute; pointer-events: auto; box-shadow: 0 2px 10px rgb(0 0 0 / .12); }
+.wb-plot { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: .88rem; }
+.wb-plot input[type=text] { width: 100%; max-width: 28em; }
+.wb-3d-sec { display: flex; gap: 8px; align-items: center; flex-basis: 100%; }
+.wb-3d { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: .88rem; }
+.wb-3d label { display: inline-flex; gap: 6px; align-items: center; }
+.wb-3d label span { color: var(--muted); }
+.wb-3d input[type=number] { width: 5.5em; }
+.wb-3d output { min-width: 3em; font-variant-numeric: tabular-nums; }
+.wb-3d-json { flex-basis: 100%; font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.mathml-chip math { font-size: 1.2rem; }
+button.chip.link-ok { border-bottom: 3px solid var(--ok); }
+button.chip.link-no { border-bottom: 3px dotted var(--hl); }
+button.chip.gone { opacity: .6; border-style: dashed; border-color: var(--hl); }
+button.chip.gone bdi { text-decoration: line-through; text-decoration-color: var(--hl); }
+button.chip.gone sup { color: var(--hl); }
+button.chip.added { border-style: dashed; border-color: var(--accent); }
+@media (max-width: 520px) { canvas { height: 200px; } .best .text { font-size: 1.4rem; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2457a6"/><path d="M7 22c3-9 6-13 8-13s1 9 4 9 3-6 6-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Digital Ink</div>
+<h1>Digital Ink</h1>
+<p class="lead">Herkenning van handschrift uit digitale inkt: wiskundige formules en tekst in het Latijnse,
+Arabische en Chinese schrift. Je krijgt niet alleen de beste lezing, maar ook de andere kandidaten per
+letter, woord of symbool, elk met een kans. Alleen voor testdoeleinden.</p>
+<nav><a href="#probeer">Probeer het</a><a href="#bord">Digital Interactive Writing</a><a href="#gebruik">API</a></nav>
+</header>
+
+<h2 id="probeer">Probeer het</h2>
+<div class="demo">
+  <fieldset class="scripts" id="scripts">
+    <legend>1. Kies wat je schrijft</legend>
+    <label><input type="radio" name="script" value="math"><span>Wiskunde</span></label>
+    <label><input type="radio" name="script" value="latin"><span>Latijns schrift</span></label>
+    <label><input type="radio" name="script" value="french"><span>Frans</span></label>
+    <label><input type="radio" name="script" value="arabic"><span>Arabisch</span></label>
+    <label><input type="radio" name="script" value="chinese"><span>Chinees</span></label>
+    <label><input type="radio" name="script" value="shapes"><span>Vormen</span></label>
+  </fieldset>
+  <div class="sub" style="margin-top:0">2. Schrijf hieronder met muis, pen of vinger</div>
+  <div class="pad">
+    <canvas id="pad" aria-label="Schrijfvlak"></canvas>
+    <div class="hint" id="hint">Kies eerst een schrift, schrijf dan een formule, een woord of één regel</div>
+  </div>
+  <div class="row">
+    <button class="primary" id="go" disabled>Herken</button>
+    <button id="undo" disabled>Laatste streek weg</button>
+    <button id="clear" disabled>Wissen</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+  <p class="note">Klik op een woord of letter om een andere kandidaat te kiezen, of typ het zelf. Wijs een letter of
+  symbool aan om te zien uit welke streken het gelezen is. Klopt alles, druk dan op <strong>✓ Accepteren</strong>:
+  daarna ligt het resultaat vast. Alleen dan bewaren we je inkt, de herkende en de goedgekeurde tekst en je keuzes,
+  zonder naam of andere persoonsgegevens. Zonder accepteren wordt niets bewaard.</p>
+</div>
+
+<h2 id="bord">Digital Interactive Writing</h2>
+<p>Dezelfde herkenning, maar met een werkbalk en schrijfvlak. Kies in de balk een taal en schrijf, ook meerdere
+regels, of kies <em>Vormen</em> en teken een vorm, lijn, pijl of ruimtefiguur. Twee seconden na je laatste streek volgt de vraag of je klaar bent. De voorstellen staan daarna in twee balken:
+boven de woorden, onder de tekens van het gekozen woord.</p>
+<div class="demo wb" id="wb">
+  <div class="wb-tools" role="toolbar" aria-label="Tekenhulpbalk">
+    <label class="wb-lang">✍ Herkennen in:
+      <select id="wb-lang">
+        <option value="">uit</option>
+        <option value="latin">Latijns schrift</option>
+        <option value="french">Frans</option>
+        <option value="arabic">Arabisch</option>
+        <option value="chinese">Chinees</option>
+        <option value="math">Formule</option>
+        <option value="shapes">Vormen</option>
+      </select>
+    </label>
+    <button type="button" id="wb-pen" class="tool on" aria-pressed="true">✏ Pen</button>
+    <button type="button" id="wb-sel" class="tool" aria-pressed="false" title="Trek een vierkant om inkt om die (opnieuw) te laten herkennen">⬚ Herkennen (selectie)</button>
+    <button type="button" id="wb-clear">Alles wissen</button>
+  </div>
+  <div class="pad" id="wb-wrap">
+    <canvas id="wb-pad" class="wb-canvas" aria-label="Schrijfvlak"></canvas>
+    <div class="wb-math" id="wb-math" aria-hidden="true"></div>
+    <div class="wb-graphs" id="wb-graphs"></div>
+    <div class="hint" id="wb-hint">Kies een taal in de balk en schrijf een of meer regels</div>
+    <div class="wb-card" id="wb-card" hidden></div>
+  </div>
+  <div class="wb-panel" id="wb-panel" hidden></div>
+  <div class="row"><span class="status" id="wb-status" role="status"></span></div>
+  <ul class="wb-done" id="wb-done"></ul>
+  <p class="note">Klik op een woord of teken voor de andere kandidaten. Bij een teken licht ook zijn inkt op: klopt
+  dat, zeg het dan in de lijst (<em>Ja, dat klopt</em>). Zo'n bevestiging is de enige koppeling tussen inkt en teken die we
+  als gecontroleerd bewaren. Staat er een letter te veel of te weinig, dan kun je in dezelfde lijst een teken ervoor
+  of erna <em>invoegen</em>, of het teken <em>weghalen</em> (het blijft doorgestreept staan; klik erop om het terug te
+  zetten). Met ✓ en ✗ naast een woord beslis je per woord; een
+  verworpen woord blijft handschrift. Is alles beslist, dan gaat de feedback na 10 seconden naar Digital Ink: tot dan kun je
+  het met <strong>↶ Ongedaan maken</strong> (of Ctrl+Z) terugdraaien. Schrijf je een woord direct naast een
+  herkend tekstvak, op dezelfde regel en in dezelfde taal, dan komt het in dat tekstvak (<em>Los houden</em> maakt er
+  toch een eigen vak van). Andere tekstvakken voeg je samen door ze in de lijst onder het schrijfvlak aan te vinken en op
+  <strong>⇔ Tekstvakken samenvoegen</strong> te drukken; <em>Los maken</em> splitst ze weer. Pas dan bewaren we de inkt, de herkende tekst, je
+  keuzes en het besluit (accepteren of verwerpen), zonder naam of andere persoonsgegevens. Met ✗ bij <em>Gereed voor
+  schriftherkenning?</em>, of als je niets beslist, wordt niets bewaard. De sneltoets H zet het herkennen aan of uit.
+  Met <em>Vormen</em> is een tekening één vorm: de nette vorm (blauw) ligt over je schets, onder staan de andere vormen.
+  Met ✓ komt de nette vorm op het schrijfvlak in plaats van de schets; met ✗ blijft het inkt. Een ruimtefiguur kun je daarna
+  met <em>3D bewerken</em> aanpassen: maten, draaiing, kanteling en projectie, of door over het figuur te slepen.
+  Met <em>Snijvlak tekenen</em> klik je drie punten op het figuur (hoekpunten en het midden van ribben trekken aan):
+  het snijvlak draait mee, en je ziet zijn vorm en oppervlakte. Bij een formule met een grafiek zet <em>📈 Plot</em> de
+  grafiek naast de formule op het schrijfvlak: andere letters (zoals <em>a</em>) worden schuifjes, en verbeter je de formule,
+  dan past de grafiek zich aan.</p>
+</div>
+
+<h2 id="gebruik">API</h2>
+<pre>POST /v1/recognitions
+Authorization: Bearer &lt;sleutel&gt;
+{ "script": "arabic", "profileId": "p-8c1f", "strokes": [{ "id": "s1", "points": [{ "x": 10, "y": 20, "t": 0 }] }] }
+
+POST /v1/recognitions/{id}/revisions   { "kind": "edit", "text": "..." }
+POST /v1/recognitions/{id}/accept      { "text": "..." }      definitief
+POST /v1/recognitions/{id}/reject      { "detail": {...} }    definitief, de eigen inkt blijft
+POST /v1/sync                          offline herkend werk en correcties, later ingestuurd
+GET  /v1/recognitions/{id}
+DELETE /v1/recognitions/{id}           één herkenning met haar correcties wissen
+GET  /v1/profiles/{profileId}/recognitions
+DELETE /v1/profiles/{profileId}        alle gegevens van een profiel wissen
+GET  /v1/scripts                       beschikbare schriften en modellen
+GET  /solid3d.js                       ruimtefiguren in 3D: tekenen na bewerken (ES-module, openbaar)
+GET  /lib/compute/plot.js              rekenen met een formule: compile, plotOf (ES-module, openbaar)
+GET  /lib/output/mathjson.js           notatieboom naar MathJSON (ES-module, openbaar)
+GET  /lib/compute/graph.js             de grafiek tekenen: graphSvg, graphOf (ES-module, openbaar)</pre>
+<p>Bij een formule staat naast de LaTeX (<code>text</code>) en <code>math.mathml</code> ook <code>math.mathjson</code>:
+de formule in een vorm waarmee je kunt rekenen (MathJSON), bijvoorbeeld
+<code>["Equal", "y", ["Add", ["Power", "x", 2], 1]]</code>, of <code>null</code> als dat niet kan (onbekende tekens, ±,
+integralen). <code>math.plot</code> zegt welke grafiek erbij hoort: <code>function</code> (y = f(x), met
+<code>variable</code> en <code>expr</code>), <code>implicit</code> (een kromme waar <code>zero</code> = 0, zoals
+x² + y² = 25), <code>region</code> (een ongelijkheid) of <code>equation</code> (een vergelijking in één variabele:
+<code>left</code> en <code>right</code> als twee grafieken), met in <code>parameters</code> de overige letters
+(schuifjes). Elk alternatief heeft zijn eigen <code>mathjson</code> en <code>plot</code>.</p>
+<pre>import { compile } from "/lib/compute/plot.js";
+const p = result.math.plot;                       // { kind: "function", variable: "x", expr, parameters: ["a"] }
+const f = compile(p.expr);
+const y = f({ x: 2, a: 1 });
+
+import { graphSvg, standardView } from "/lib/compute/graph.js";
+el.innerHTML = graphSvg(p, { a: 2 }, standardView(400, 300), { width: 400, height: 300 });</pre>
+<p><code>graphSvg</code> tekent de grafiek met assen, getallen (met decimale komma), een gearceerd gebied bij een
+ongelijkheid (de rand gestippeld bij &lt; en &gt;) en de snijpunten bij een vergelijking; <code>graphOf</code> geeft
+dezelfde lijnen, het gebied en de oplossingen als getallen, voor een eigen plotter. <code>zoom</code>, <code>pan</code>
+en <code>standardView</code> verschuiven het venster.</p>
+<p>Bij een ruimtefiguur staat in <code>geometry.model3d</code> het figuur in 3D, met attributen die je kunt
+bewerken: <code>solid</code>, de maten in <code>dims</code> (bijv. <code>edge</code> bij een kubus, <code>radius</code> en
+<code>height</code> bij een cilinder), het midden <code>center</code>, de stand <code>yaw</code> (draaiing om de
+verticale as), <code>pitch</code> (kanteling naar je toe: positief is van boven gezien) en <code>roll</code>
+(scheefstand in het vlak), in graden, en <code>projection</code> (<code>orthographic</code>, of <code>oblique</code>
+met <code>oblique.angle</code> en <code>oblique.depth</code>: de schoolse scheve parallelprojectie). Na het bewerken
+tekent <code>renderSolid(model3d)</code> of <code>solidSvg(model3d)</code> uit <code>/solid3d.js</code> de nette tekening
+opnieuw, met de verborgen lijnen apart: dezelfde code waarmee Digital Ink hem tekent.</p>
+<pre>import { solidSvg, DIMS, NAMES_NL } from "/solid3d.js";
+const m = { ...candidate.geometry.model3d, yaw: 40, pitch: 25 };
+const { d, hidden } = solidSvg(m);   // SVG-paden: zichtbaar, en gestippeld</pre>
+<p>Zonder <code>script</code> geeft de API de fout <code>SCRIPT_REQUIRED</code> met de mogelijke schriften.
+Na accepteren of verwerpen ligt een herkenning vast: een latere correctie geeft <code>409</code>
+(<code>ACCEPTED</code> of <code>REJECTED</code>), en in <code>/v1/sync</code> de uitkomst <code>locked</code>.
+Met <code>"timeoutMs"</code> geef je aan hoe lang een herkenning op haar beurt mag wachten (hooguit 30 s);
+daarna, of bij een volle wachtrij, antwoordt de API <code>503</code> (<code>TIMEOUT</code> of <code>BUSY</code>).
+Bij elke letter en elk symbool staan de streken waaruit het gelezen is (<code>strokeIds</code>); bij tekst ook
+het eigen stuk inkt (<code>ink</code>: <code>{"strokeId", "from", "to"}</code>, punten van een streek), voor aan elkaar
+geschreven schrift zoals Arabisch. Die koppeling
+leidt de dienst af uit het model; ze is niet door een mens gecontroleerd en staat daarom altijd als
+<code>"strokeAlignment": {"verified": false}</code> in het resultaat en in de opgeslagen correcties. We trainen er
+niet op als op een label; alleen de goedgekeurde tekst telt. De uitzondering: een koppeling die de schrijver zelf
+bevestigt (<code>detail.koppelingen</code> met <code>"klopt": true</code>) bewaart de server als
+<code>"verified": true, "by": "writer"</code>.
+Een correctie per teken gaat als <code>edit</code> met in <code>detail</code> wat er gebeurde
+(<code>"gekozen"</code>: <code>kandidaat</code>, <code>getypt</code>, <code>ingevoegd</code>, <code>weggehaald</code> of
+<code>teruggezet</code>), <code>oud</code> en <code>nieuw</code> (het hele woord) en de <code>plek</code>
+(<code>{regel, woord, teken, positie}</code>: <code>teken</code> is de index in het herkende woord, <code>null</code>
+voor een ingevoegd teken; <code>positie</code> de plek in het woord zoals het nu is).
+Een API-sleutel vraag je aan bij de beheerder.</p>
+
+</main>
+
+<script>
+/** Formulas as mathematics, not as LaTeX: the MathML Digital Ink sends with each reading, and for any other LaTeX
+ *  (typed, or changed per symbol) Digital Ink's own LaTeX -> MathML code (/lib/...), loaded the first time. */
+const asterMath = {
+  fns: null, loading: null, waiting: new Set(),
+  /** MathML for `latex` (one of `cands` if it has it), or null while the converter loads (then `redo` runs). */
+  of(latex, cands, redo) {
+    const c = cands && cands.find((x) => x.text === latex && x.mathml);
+    if (c) return c.mathml;
+    if (!latex) return null;
+    if (this.fns) { try { return this.fns.toMathML(this.fns.fromLatex(latex)); } catch { return null; } }
+    if (redo) this.waiting.add(redo);
+    this.load();
+    return null;
+  },
+  /** The computable formula (MathJSON) and its graph kind for `latex`: { mathjson, plot } or null while loading. */
+  calc(latex, cands, redo) {
+    const c = cands && cands.find((x) => x.text === latex && x.mathjson !== undefined);
+    if (c) return { mathjson: c.mathjson, plot: c.plot || null };
+    if (!latex) return { mathjson: null, plot: null };
+    if (this.fns) { try { const j = this.fns.toMathJson(this.fns.fromLatex(latex)); return { mathjson: j, plot: this.fns.plotOf(j) }; } catch { return { mathjson: null, plot: null }; } }
+    if (redo) this.waiting.add(redo);
+    this.load();
+    return null;
+  },
+  load() {
+    this.loading = this.loading || Promise.all(["/lib/notation/fromLatex.js", "/lib/output/mathml.js", "/lib/output/mathjson.js", "/lib/compute/plot.js"].map((u) => import(u)))
+      .then(([a, b, c, d]) => {
+        this.fns = { fromLatex: a.fromLatex, toMathML: b.toMathML, toMathJson: c.toMathJson, plotOf: d.plotOf };
+        const w = [...this.waiting]; this.waiting.clear(); w.forEach((f) => f());
+      })
+      .catch(() => { this.loading = null; });
+  },
+  /** A graph kind in words. */
+  plotNl(p) {
+    if (!p) return "geen grafiek";
+    const par = p.parameters.length ? `, met schuifjes voor ${p.parameters.join(", ")}` : "";
+    if (p.kind === "function") return `grafiek van een functie van ${p.variable}${par}`;
+    if (p.kind === "implicit") return `kromme in het xy-vlak${par}`;
+    if (p.kind === "region") return `gebied in het xy-vlak (ongelijkheid)${par}`;
+    return `vergelijking in ${p.variable}: twee grafieken, de oplossingen zijn de snijpunten${par}`;
+  },
+};
+/** Graphs of formulas: Digital Ink's own plotter (/lib/compute/graph.js), loaded the first time. A graph's state
+ *  { w, h, view, values } stays when the formula changes: the graph follows the formula. */
+const asterPlot = {
+  g: null, loading: null, waiting: new Set(),
+  /** The module, or null while it loads (then `redo` runs). */
+  get(redo) {
+    if (this.g) return this.g;
+    if (redo) this.waiting.add(redo);
+    this.loading = this.loading || import("/lib/compute/graph.js")
+      .then((m) => { this.g = m; const w = [...this.waiting]; this.waiting.clear(); w.forEach((f) => f()); })
+      .catch(() => { this.loading = null; });
+    return null;
+  },
+  state(w = 420, h = 300) { return { w, h, view: null, values: {} }; },
+  values(plot, st) { for (const p of plot.parameters) if (!(p in st.values)) st.values[p] = 1; return st.values; },
+  /** The graph as SVG (a string), or null when it cannot be drawn. */
+  svg(plot, st) {
+    const g = this.g, cs = getComputedStyle(document.documentElement), v = (n) => cs.getPropertyValue(n).trim() || undefined;
+    if (!st.view) st.view = g.standardView(st.w, st.h);
+    try { return g.graphSvg(plot, this.values(plot, st), st.view, { width: st.w, height: st.h, color: v("--accent"), color2: v("--hl"), axis: v("--fg") }); }
+    catch { return null; }
+  },
+  /** The answers of an equation in the view, in words. */
+  answers(plot, st) {
+    if (plot.kind !== "equation") return "";
+    let s = [];
+    try { s = this.g.graphOf(plot, this.values(plot, st), st.view, st.w, st.h).solutions || []; } catch { return ""; }
+    const n = (x) => (Number(x.toFixed(3)) === x ? "= " : "≈ ") + this.g.numberNl(x, 3);
+    return s.length ? `Oplossing${s.length > 1 ? "en" : ""}: ` + s.map((p) => `${plot.variable} ${n(p.x)}`).join(" of ") + " (in dit venster)"
+      : "Geen oplossing in dit venster: de grafieken snijden elkaar hier niet.";
+  },
+  /** A graph in `host` with its controls (a slider per parameter, zoom, the answers); drag to move, wheel to zoom.
+   *  Returns { controls, refresh }. `changed` runs after every change (the board saves its state). */
+  widget(plot, st, host, changed) {
+    const g = this.g, mk = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+    const ctl = mk("div", "plot-ctl"), sol = mk("div", "plot-sol");
+    const refresh = () => {
+      host.innerHTML = this.svg(plot, st) || "";
+      sol.textContent = this.answers(plot, st); sol.hidden = !sol.textContent;
+      if (changed) changed();
+    };
+    for (const p of plot.parameters) {
+      const l = mk("label"), i = mk("input"), o = mk("output", null, g.numberNl(this.values(plot, st)[p], 2));
+      i.type = "range"; i.min = "-5"; i.max = "5"; i.step = "0.1"; i.value = st.values[p];
+      i.oninput = () => { st.values[p] = +i.value; o.textContent = g.numberNl(+i.value, 2); refresh(); };
+      l.append(mk("i", null, p), " ", i, o); ctl.append(l);
+    }
+    const btn = (t, title, f) => { const b = mk("button", "mini", t); b.type = "button"; b.title = title; b.onclick = () => { f(); refresh(); }; ctl.append(b); };
+    btn("+", "Inzoomen", () => { st.view = g.zoom(st.view, 1 / 1.5); });
+    btn("−", "Uitzoomen", () => { st.view = g.zoom(st.view, 1.5); });
+    btn("⌂", "Standaardvenster", () => { st.view = g.standardView(st.w, st.h); });
+    ctl.append(sol);
+    // drag to move the view, wheel to zoom around the pointer
+    host.style.touchAction = "none";
+    host.onpointerdown = (e) => {
+      e.stopPropagation(); host.setPointerCapture(e.pointerId);
+      const r = host.getBoundingClientRect(), v0 = st.view, x0 = e.clientX, y0 = e.clientY;
+      host.onpointermove = (m) => {
+        st.view = g.pan(v0, -(m.clientX - x0) * (v0.xmax - v0.xmin) / r.width, (m.clientY - y0) * (v0.ymax - v0.ymin) / r.height);
+        refresh();
+      };
+      host.onpointerup = host.onpointercancel = () => { host.onpointermove = null; };
+    };
+    host.onwheel = (e) => {
+      e.preventDefault();
+      const r = host.getBoundingClientRect(), v = st.view;
+      const at = { x: v.xmin + ((e.clientX - r.left) / r.width) * (v.xmax - v.xmin), y: v.ymax - ((e.clientY - r.top) / r.height) * (v.ymax - v.ymin) };
+      st.view = g.zoom(v, e.deltaY > 0 ? 1.2 : 1 / 1.2, at); refresh();
+    };
+    return { controls: ctl, refresh };
+  },
+};
+/** The attributes of a solid's 3D model (geometry.model3d), in words, with the JSON a client receives. */
+function solidAttrs(m) {
+  const NL = { edge: "ribbe", base: "grondzijde", height: "hoogte", radius: "straal", radiusTop: "straal boven", radiusBottom: "straal onder" };
+  const n = (v, d = 0) => Number(v).toFixed(d).replace(".", ",");
+  const rows = [
+    ...Object.entries(m.dims).map(([k, v]) => [NL[k] || k, n(v)]),
+    ["midden", `(${n(m.center.x)}, ${n(m.center.y)})`],
+    ["draaiing", n(m.yaw, 1) + "°"], ["kanteling", n(m.pitch, 1) + "°" + (m.pitch > 0 && m.pitch < 90 ? " (van boven)" : m.pitch < 0 && m.pitch > -90 ? " (van onder)" : " (ondersteboven)")],
+    ["scheefstand", n(m.roll, 1) + "°"],
+    ["projectie", m.projection === "oblique" ? `schuin: diepte onder ${n(m.oblique.angle)}°, verkort ×${n(m.oblique.depth, 2)}` : "loodrecht"],
+  ];
+  const box = document.createElement("div"); box.className = "attrs";
+  const h = document.createElement("div"); h.className = "sub"; h.textContent = "Het figuur in 3D (attributen die bewerkt kunnen worden; maten in beeldpunten):";
+  const dl = document.createElement("dl");
+  for (const [k, v] of rows) { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
+  const det = document.createElement("details"), sum = document.createElement("summary"), code = document.createElement("code");
+  sum.textContent = "geometry.model3d"; code.textContent = JSON.stringify(m, null, 1); det.append(sum, code);
+  box.append(h, dl, det);
+  return box;
+}
+/** The clean shape of a shape candidate: its SVG path, dashed where the shape is dashed; a solid's hidden lines dashed. */
+function drawShape(ctx, c, color, width) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = ctx.lineJoin = "round";
+  if (c.geometry && c.geometry.dashed) ctx.setLineDash([10, 7]);
+  // cross-sections (a solid edited in 3D): filled, their edges in the accent colour, hidden parts dashed
+  for (const x of c.svgSections || []) {
+    ctx.save(); ctx.setLineDash([]); ctx.globalAlpha = 0.22; ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent");
+    ctx.fill(new Path2D(x.fill)); ctx.restore();
+  }
+  ctx.stroke(new Path2D(c.svg));
+  if (c.svgHidden) { ctx.setLineDash([7, 6]); ctx.lineWidth = width * 0.8; ctx.stroke(new Path2D(c.svgHidden)); }
+  for (const x of c.svgSections || []) {
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--hl"); ctx.lineWidth = width * 0.9;
+    ctx.setLineDash([]); if (x.d) ctx.stroke(new Path2D(x.d));
+    ctx.setLineDash([6, 5]); if (x.hidden) ctx.stroke(new Path2D(x.hidden));
+  }
+  ctx.restore();
+}
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const pad = $("pad"), ctx = pad.getContext("2d"), hint = $("hint");
+  const go = $("go"), undo = $("undo"), clear = $("clear"), status = $("status"), out = $("result");
+  let strokes = [], cur = null, t0 = 0, script = null, lit = new Map(), overlay = null;
+  // the last recognition and what the visitor made of it
+  let rec = null, recStrokes = null, state = null, choices = [], accepted = false;
+
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function size() {
+    const r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); draw();
+  }
+  /** Highlighted ink: stroke id -> true (whole stroke) or [[from, to], ...] (pieces; joined-up writing). */
+  function litMap(ids, ink) {
+    const m = new Map();
+    if (ink && ink.length) for (const p of ink) { if (!m.has(p.strokeId)) m.set(p.strokeId, []); m.get(p.strokeId).push([p.from, p.to]); }
+    else for (const id of ids || []) m.set(id, true);
+    return m;
+  }
+  function pieces(s) {
+    const L = lit.get(s.id);
+    if (!Array.isArray(L)) return;
+    ctx.strokeStyle = css("--hl"); ctx.lineWidth = 4; ctx.globalAlpha = 1;
+    for (const [a, b] of L) {
+      ctx.beginPath();
+      for (let i = a; i <= Math.min(b, s.points.length - 1); i++) (i === a ? ctx.moveTo(s.points[i].x, s.points[i].y) : ctx.lineTo(s.points[i].x, s.points[i].y));
+      if (a === b) ctx.lineTo(s.points[a].x + 0.1, s.points[a].y);
+      ctx.stroke();
+    }
+  }
+  function draw() {
+    const r = pad.getBoundingClientRect();
+    ctx.clearRect(0, 0, r.width, r.height);
+    ctx.lineCap = ctx.lineJoin = "round";
+    for (const s of strokes) {
+      const whole = lit.get(s.id) === true;
+      ctx.strokeStyle = whole ? css("--hl") : css("--ink");
+      ctx.lineWidth = whole ? 4 : 2.6;
+      ctx.beginPath();
+      s.points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      if (s.points.length === 1) ctx.lineTo(s.points[0].x + 0.1, s.points[0].y);
+      ctx.stroke();
+      pieces(s);
+    }
+    // shapes: the clean shape over the sketch
+    if (overlay) drawShape(ctx, overlay, css("--accent"), 2.5);
+  }
+  function sync() {
+    const has = strokes.length > 0;
+    go.disabled = !has || !script; undo.disabled = clear.disabled = !has;
+    hint.style.display = has ? "none" : "";
+    hint.textContent = script === "shapes" ? "Teken hier één vorm, lijn, pijl of ruimtefiguur"
+      : script ? "Schrijf hier" + (script === "arabic" ? " (van rechts naar links)" : "")
+      : "Kies eerst een schrift, schrijf dan een formule, een woord of één regel";
+  }
+  const pos = (e) => { const r = pad.getBoundingClientRect(); return { x: +(e.clientX - r.left).toFixed(1), y: +(e.clientY - r.top).toFixed(1), t: Math.round(performance.now() - t0) }; };
+  pad.addEventListener("pointerdown", (e) => {
+    if (accepted) reset();
+    if (!strokes.length) t0 = performance.now();
+    pad.setPointerCapture(e.pointerId);
+    cur = { id: "s" + (strokes.length + 1), points: [pos(e)] };
+    strokes.push(cur); lit.clear(); overlay = null; draw(); sync();
+  });
+  pad.addEventListener("pointermove", (e) => {
+    if (!cur) return;
+    for (const ev of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) cur.points.push(pos(ev));
+    draw();
+  });
+  const end = () => { cur = null; };
+  pad.addEventListener("pointerup", end); pad.addEventListener("pointercancel", end);
+  function reset() { strokes = []; lit.clear(); overlay = null; rec = state = null; accepted = false; choices = []; out.replaceChildren(); status.textContent = ""; status.className = "status"; draw(); sync(); }
+  undo.onclick = () => { strokes.pop(); lit.clear(); overlay = null; draw(); sync(); };
+  clear.onclick = reset;
+  document.querySelectorAll('input[name="script"]').forEach((r) => r.addEventListener("change", () => { script = r.value; sync(); }));
+  window.addEventListener("resize", size);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+
+  const pct = (p) => (p == null ? "" : Math.round(p * 100) + "%");
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const OWN = "__own__";
+  function light(node, ids, ink) {
+    const on = () => { lit = litMap(ids, ink); node.classList.add("on"); draw(); };
+    const off = () => { lit.clear(); node.classList.remove("on"); draw(); };
+    node.addEventListener("mouseenter", on); node.addEventListener("mouseleave", off);
+    node.addEventListener("focusin", on); node.addEventListener("focusout", off);
+  }
+  /** A select over the candidates (best first), optionally with "type it yourself". */
+  function picker(cands, current, own, label, onPick) {
+    const s = el("select", "pick"); s.setAttribute("aria-label", label); s.dir = "auto";
+    // isolate the candidate and the percentage, so an Arabic letter does not turn "18%" into "%18"
+    const iso = (t) => "⁨" + t + "⁩", ltr = (t) => "⁦" + t + "⁩";
+    cands.forEach((c, i) => { const o = el("option", null, `${iso(c.text)}   ${ltr(pct(c.p))}${c.via ? " *" : ""}`); o.value = String(i); s.append(o); });
+    if (own != null) { const o = el("option", null, own === "" ? "Zelf typen…" : `${iso(own)}   (zelf getypt)`); o.value = OWN; s.append(o); }
+    s.value = current; s.disabled = accepted;
+    s.addEventListener("change", () => onPick(s.value));
+    return s;
+  }
+  function candList(cands, chosen, onPick) {
+    const ol = el("ol", "cands");
+    cands.forEach((c, i) => {
+      if (i === chosen) return;
+      const li = el("li"); const b = el("button", "cand"); b.type = "button"; b.disabled = accepted;
+      b.title = "Kies deze kandidaat"; const t = el("bdi", null, c.text); const pc = el("bdi", "pct", pct(c.p) + (c.via ? " *" : "")); pc.dir = "ltr"; b.append(t, " ", pc);
+      b.onclick = () => onPick(String(i)); li.append(b); ol.append(li);
+    });
+    return ol;
+  }
+  const textOf = () => rec.script === "shapes" ? (state.pick == null ? "" : state.cands[state.pick].text) : rec.script === "math"
+    ? (state.formula === OWN ? state.own : state.formulas[+state.formula].text)
+    : state.words.map(wordText).join(" ");
+  function wordText(w) {
+    if (w.mode === "own") return w.own;
+    if (w.mode === "alt") return w.cands[w.pick].text;
+    return w.chars.map((c) => c.cands[c.pick].text).join("");
+  }
+  function note(c) { if (!accepted) choices.push({ ...c, at: new Date().toISOString() }); }
+
+  function start(r) {
+    rec = r; recStrokes = strokes.map((s) => ({ id: s.id, points: s.points.slice() })); choices = []; accepted = false;
+    if (r.script === "shapes") {
+      const cs = (r.shapes && r.shapes.candidates) || [];
+      state = { cands: cs.map((c) => ({ text: c.shape, nl: c.nl, p: c.p, c })), pick: r.text ? 0 : null };
+    } else if (r.script === "math") {
+      state = { formulas: [{ text: r.text, p: r.confidence, mathml: r.math && r.math.mathml, mathjson: r.math && r.math.mathjson, plot: r.math && r.math.plot }, ...(r.alternatives || [])], formula: "0", own: "" };
+    } else {
+      state = { words: (r.words || []).map((w) => ({
+        cands: [{ text: w.text, p: w.p }, ...w.alternatives], pick: 0, mode: "chars", own: "",
+        chars: w.chars.map((c) => ({ cands: [{ text: c.char, p: c.p }, ...c.alternatives], pick: 0, strokeIds: c.strokeIds, ink: c.ink })),
+        strokeIds: w.chars.flatMap((c) => c.strokeIds || []), ink: w.chars.every((c) => c.ink) ? w.chars.flatMap((c) => c.ink) : null,
+      })) };
+    }
+    render();
+  }
+
+  function render() {
+    const r = rec;
+    out.replaceChildren();
+    const best = el("div", "best");
+    const changed = textOf() !== r.text;
+    if (r.script === "shapes") {
+      const c = state.pick == null ? null : state.cands[state.pick];
+      overlay = c ? c.c : null; draw();
+      best.append(el("div", "text", c ? c.nl : "(geen vorm herkend)"));
+      best.append(el("span", "pct", changed ? "aangepast" : (c ? "past " + pct(c.p) + " (niet geijkt)" : "")));
+      out.append(best);
+      out.append(el("div", "sub", "Andere vormen: klik om te kiezen. De blauwe lijn is de nette vorm die getekend zou worden."));
+      out.append(candList(state.cands.map((x) => ({ text: x.nl, p: x.p })), state.pick == null ? -1 : state.pick, (v) => {
+        note({ level: "shape", from: textOf(), to: state.cands[+v].text, p: state.cands[+v].p }); state.pick = +v; render();
+      }));
+      if (c && c.c.geometry.model3d) out.append(solidAttrs(c.c.geometry.model3d));
+    } else if (r.script === "math" && asterMath.of(textOf(), state.formulas, render)) {
+      // the chosen reading as mathematics (also another reading, or a typed one); the LaTeX is below
+      const m = el("div"); m.innerHTML = asterMath.of(textOf(), state.formulas); best.append(m);
+    } else { const t = el("div", "text", textOf() || "(niets herkend)"); t.dir = "auto"; best.append(t); }
+    best.append(el("span", "pct", changed ? "aangepast" : (r.confidence == null ? "" : "zekerheid " + pct(r.confidence) + (r.calibrated ? "" : " (niet geijkt)"))));
+    if (r.script !== "shapes") out.append(best);
+
+    if (r.script === "shapes") {
+      // rendered above
+    } else if (r.script === "math") {
+      out.append(el("div", "latex mono", textOf()));
+      // the computable formula (MathJSON) and the graph it gives, for plotting on the board
+      const calc = asterMath.calc(textOf(), state.formulas, render);
+      if (calc) {
+        const d = el("details", "attrs"), sm = el("summary", null, calc.mathjson === null ? "Niet rekenbaar" : "Rekenbaar: " + asterMath.plotNl(calc.plot));
+        const code = el("code", null, "mathjson: " + JSON.stringify(calc.mathjson) + (calc.plot ? "\nplot: " + JSON.stringify(calc.plot) : ""));
+        code.style.whiteSpace = "pre-wrap"; code.style.display = "block";
+        d.append(sm, code);
+        out.append(d);
+      }
+      // step 4: the graph, linked to the chosen reading (choose another one, or type one: the graph follows)
+      if (calc && calc.plot) {
+        const b = el("button", null, state.plot ? "Grafiek verbergen" : "📈 Plot"); b.type = "button";
+        b.onclick = () => { state.plot = state.plot ? null : asterPlot.state(); render(); };
+        out.append(b);
+        if (state.plot && asterPlot.get(render)) {
+          const box = el("div", "plotbox"), host = el("div", "plot-svg"), w = asterPlot.widget(calc.plot, state.plot, host);
+          box.append(host, w.controls); out.append(box); w.refresh();
+        }
+      }
+      out.append(el("div", "sub", "Formule: kies de juiste lezing"));
+      const row = el("div", "unit word");
+      const s = picker(state.formulas, state.formula, state.own, "Formule", (v) => {
+        if (v === OWN) { askOwn(row, state.own || textOf(), (t) => { note({ level: "formula", from: textOf(), to: t, typed: true }); state.own = t; state.formula = OWN; render(); }); return; }
+        note({ level: "formula", from: textOf(), to: state.formulas[+v].text, p: state.formulas[+v].p }); state.formula = v; render();
+      });
+      s.classList.add("mono"); row.append(s); out.append(row);
+      if (r.symbols && r.symbols.length) {
+        out.append(el("div", "sub", "Per symbool (van de eerste lezing)"));
+        const w = el("div", "units");
+        for (const sy of r.symbols) {
+          const u = el("div", "unit"); u.tabIndex = 0;
+          const top = el("div"); top.append(el("span", "u", sy.token), " ", el("span", "pct", pct(sy.p)));
+          u.append(top);
+          const ol = el("ol", "cands");
+          for (const a of sy.alternatives.slice(0, 4)) { const li = el("li"); li.append(el("bdi", null, a.token), " ", el("span", "pct", pct(a.p))); ol.append(li); }
+          if (sy.alternatives.length) u.append(ol);
+          light(u, sy.strokeIds); w.append(u);
+        }
+        out.append(w);
+      }
+    } else if (state.words.length) {
+      out.append(el("div", "sub", r.script === "chinese" ? "Per regel en per teken: klik om te verbeteren" : "Per woord en per letter: klik om te verbeteren"));
+      const wrap = el("div", "units"); wrap.dir = r.script === "arabic" ? "rtl" : "ltr";
+      state.words.forEach((w, i) => {
+        const u = el("div", "unit word");
+        const cur = w.mode === "own" ? OWN : String(w.pick);
+        const s = picker(w.cands, cur, w.own, `Woord ${i + 1}`, (v) => {
+          const from = wordText(w);
+          if (v === OWN) { askOwn(u, w.own || from, (t) => { note({ level: "word", word: i, from, to: t, typed: true }); w.own = t; w.mode = "own"; render(); }); return; }
+          w.pick = +v; w.mode = w.pick === 0 ? "chars" : "alt";
+          if (w.pick === 0) w.chars.forEach((c) => (c.pick = 0));
+          note({ level: "word", word: i, from, to: wordText(w), p: w.cands[w.pick].p }); render();
+        });
+        u.append(s);
+        if (w.cands.length > 1) u.append(candList(w.cands, w.mode === "own" ? -1 : w.pick, (v) => { s.value = v; s.dispatchEvent(new Event("change")); }));
+        if (w.mode === "chars" && w.chars.length) {
+          const cs = el("div", "chars");
+          w.chars.forEach((c, j) => {
+            const cu = el("div", "unit"); light(cu, c.strokeIds, c.ink);
+            const cs2 = picker(c.cands, String(c.pick), null, `Woord ${i + 1}, letter ${j + 1}`, (v) => {
+              const from = c.cands[c.pick].text; c.pick = +v;
+              note({ level: "char", word: i, char: j, from, to: c.cands[c.pick].text, p: c.cands[c.pick].p }); render();
+            });
+            cs2.classList.add("char");
+            cu.append(cs2);
+            if (c.cands.length > 1) cu.append(candList(c.cands, c.pick, (v) => { cs2.value = v; cs2.dispatchEvent(new Event("change")); }));
+            cs.append(cu);
+          });
+          u.append(cs);
+        } else if (w.mode !== "chars") {
+          u.append(el("div", "pct small", w.mode === "own" ? "zelf getypt" : "ander woord gekozen"));
+        }
+        light(u, w.strokeIds, w.ink);
+        wrap.append(u);
+      });
+      out.append(wrap);
+      if (state.words.some((w) => w.cands.some((c) => c.via)))
+        out.append(el("div", "pct small", "* woord gemaakt door één letter te vervangen door een van haar kandidaten"));
+      if (r.alternatives && r.alternatives.length) {
+        out.append(el("div", "sub", "Andere lezingen van de hele regel"));
+        const ul = el("ul", "alts");
+        for (const a of r.alternatives.slice(0, 4)) { const li = el("li"); li.append(el("bdi", null, a.text), " ", el("span", "pct", pct(a.p))); ul.append(li); }
+        out.append(ul);
+      }
+    }
+
+    const bar = el("div", "row");
+    if (accepted) {
+      bar.append(el("span", "done", "✓ Geaccepteerd"), el("span", "status", "Dit resultaat staat vast. Dank je wel, het helpt de herkenning verbeteren."));
+    } else {
+      const ok = el("button", "accept", "✓ Accepteren"); ok.type = "button";
+      ok.title = "Alles klopt: resultaat accepteren en als feedback insturen";
+      ok.onclick = () => send(ok);
+      bar.append(ok, el("span", "status", choices.length ? `${choices.length} keuze(s) aangepast` : "Klopt alles? Accepteer dan het resultaat."));
+    }
+    out.append(bar);
+    status.textContent = `Herkend in ${Math.round(r.ms)} ms (${r.package})`;
+  }
+
+  function askOwn(host, value, done) {
+    const f = el("form", "own"); const i = el("input"); i.value = value; i.dir = "auto"; i.setAttribute("aria-label", "Zelf typen");
+    const b = el("button", null, "OK"); b.type = "submit";
+    f.append(i, b); f.onsubmit = (e) => { e.preventDefault(); const t = i.value.trim(); if (t) done(t); };
+    host.append(f); i.focus(); i.select();
+  }
+
+  async function send(btn) {
+    btn.disabled = true; status.className = "status"; status.textContent = "Feedback versturen…";
+    try {
+      const res = await fetch("/v1/demo/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script: rec.script, strokes: recStrokes, result: rec, acceptedText: textOf(), choices }) });
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error && j.error.code === "BUSY" ? "Het is nu druk. Probeer het over een minuut opnieuw." : (j.error && j.error.message) || "HTTP " + res.status); }
+      accepted = true; render();
+    } catch (e) { btn.disabled = false; status.className = "status err"; status.textContent = e.message || String(e); }
+  }
+
+  go.onclick = async () => {
+    go.disabled = true; status.className = "status"; status.textContent = "Bezig met herkennen…";
+    try {
+      const res = await fetch("/v1/demo/recognitions", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script, strokes }) });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error && j.error.code === "BUSY" ? "Het is nu druk. Probeer het over een minuut opnieuw." : (j.error && j.error.message) || "HTTP " + res.status);
+      accepted = false; start(j);
+    } catch (e) { status.className = "status err"; status.textContent = e.message || String(e); }
+    finally { sync(); }
+  };
+  size(); sync();
+})();
+</script>
+<script>
+/* "Digital Interactive Writing": the try-out with a toolbar and a writing surface. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const pad = $("wb-pad"), ctx = pad.getContext("2d"), hint = $("wb-hint"), card = $("wb-card"), panel = $("wb-panel");
+  const langSel = $("wb-lang"), penBtn = $("wb-pen"), selBtn = $("wb-sel"), status = $("wb-status"), doneList = $("wb-done");
+  const LABEL = { math: "ƒx", latin: "LA", french: "FR", arabic: "AR", chinese: "ZH", shapes: "◇" };
+  const LOW = 0.6, WAIT_CARD = 2000, WAIT_SEND = 10000, PARALLEL = 4;
+  let strokes = [], groups = [], tool = "pen", lang = "", lastLang = "latin", t0 = performance.now();
+  let cur = null, writing = null, cardFor = null, cardTimer = null, rect = null, lit = new Map(), popover = null;
+  let review = null;  // { group, lines, sel: {l, w}, hist: [], started }
+  let pending = null; // { group, lines, timer, tick, review }
+  let nextStroke = 1, nextGroup = 1;
+  // text boxes on the board: { id, script, parts: [line result R, ...] }; chosen: boxes ticked for merging
+  let boxes = [], chosen = new Set(), nextBox = 1;
+  // a solid being edited in 3D (its box), and a turn by dragging: { x, y, yaw, pitch }
+  let editing = null, spin = null, s3 = null, cutting = null; // cutting: the points picked for a new section
+
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const pct = (p) => (p == null ? "" : Math.round(p * 100) + "%");
+  const sup = (p) => { const s = el("sup", null, pct(p)); s.dir = "ltr"; return s; };
+  const byId = (id) => strokes.find((s) => s.id === id);
+  function bbox(ids) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const id of ids) for (const p of byId(id)?.points || []) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+    return { x0, y0, x1, y1 };
+  }
+  const msg = (t, err) => { status.textContent = t; status.className = "status" + (err ? " err" : ""); };
+
+  // ---------- drawing ----------
+  function size() {
+    const r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); draw();
+  }
+  /** Highlighted ink: stroke id -> true (whole stroke) or [[from, to], ...] (pieces; joined-up writing). */
+  function litMap(ids, ink) {
+    const m = new Map();
+    if (ink && ink.length) for (const p of ink) { if (!m.has(p.strokeId)) m.set(p.strokeId, []); m.get(p.strokeId).push([p.from, p.to]); }
+    else for (const id of ids || []) m.set(id, true);
+    return m;
+  }
+  function pieces(s) {
+    const L = lit.get(s.id);
+    if (!Array.isArray(L)) return;
+    ctx.strokeStyle = css("--hl"); ctx.lineWidth = 4; ctx.globalAlpha = 1;
+    for (const [a, b] of L) {
+      ctx.beginPath();
+      for (let i = a; i <= Math.min(b, s.points.length - 1); i++) (i === a ? ctx.moveTo(s.points[i].x, s.points[i].y) : ctx.lineTo(s.points[i].x, s.points[i].y));
+      if (a === b) ctx.lineTo(s.points[a].x + 0.1, s.points[a].y);
+      ctx.stroke();
+    }
+  }
+  /** Strokes under an open proposal are half transparent; a rejected word's strokes come back as ink. */
+  function faded(id) {
+    if (!review) return false;
+    if (!review.group.ids.includes(id)) return false;
+    for (const L of review.lines) for (const w of L.words) if (w.decision === "no" && w.strokeIds.includes(id)) return false;
+    return true;
+  }
+  function draw() {
+    const r = pad.getBoundingClientRect();
+    ctx.clearRect(0, 0, r.width, r.height);
+    ctx.lineCap = ctx.lineJoin = "round";
+    for (const s of strokes) {
+      if (s.hidden) continue;
+      const whole = lit.get(s.id) === true;
+      ctx.globalAlpha = whole ? 1 : faded(s.id) ? 0.3 : 1;
+      ctx.strokeStyle = whole ? css("--hl") : css("--ink");
+      ctx.lineWidth = whole ? 4 : 2.6;
+      ctx.beginPath();
+      s.points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      if (s.points.length === 1) ctx.lineTo(s.points[0].x + 0.1, s.points[0].y);
+      ctx.stroke();
+      pieces(s);
+    }
+    ctx.globalAlpha = 1;
+    // a shape being chosen: its clean shape over the faded sketch
+    if (review && review.lines[0].shape && review.lines[0].words[0].decision !== "no") {
+      const W = review.lines[0].words[0];
+      drawShape(ctx, W.cands[W.pick].c, css("--accent"), 2.5);
+    }
+    // a recognition group being written: dotted outline with the language label
+    for (const g of groups) {
+      if (!["writing", "ready", "recognizing"].includes(g.state) || !g.ids.length) continue;
+      const b = bbox(g.ids);
+      ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.strokeStyle = css("--accent");
+      ctx.strokeRect(b.x0 - 8, b.y0 - 8, b.x1 - b.x0 + 16, b.y1 - b.y0 + 16); ctx.setLineDash([]);
+      ctx.fillStyle = css("--accent"); ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.direction = "ltr";
+      ctx.fillText(LABEL[g.script] || "", b.x0 - 6, b.y0 - 12);
+    }
+    // accepted text: the text boxes, where the ink was; a box with more parts has a row per line of writing
+    // (formulas as mathematics, in a layer over the canvas: mathLayer)
+    const mathBoxes = [];
+    for (const box of boxes) {
+      if (box.script === "shapes") {
+        for (const R of box.parts) drawShape(ctx, R.shape, css("--ink"), 2.6);
+        if (cutting && editing === box && s3) for (const q of cutting) {
+          const d = s3.drawPoint(box.parts[0].shape.geometry.model3d, q);
+          ctx.beginPath(); ctx.arc(d.x, d.y, 5, 0, 2 * Math.PI); ctx.fillStyle = css("--hl"); ctx.fill();
+        }
+        if (chosen.has(box.id)) chosen.delete(box.id);
+        continue;
+      }
+      const { rtl, rows } = layout(box.parts), u = boxBbox(box);
+      if (box.script === "math") { mathBoxes.push({ box, rows, u }); markChosen(box, u); continue; }
+      ctx.fillStyle = css("--ink"); ctx.direction = rtl ? "rtl" : "ltr"; ctx.textAlign = rtl ? "right" : "left";
+      for (const r of rows) {
+        const fs = Math.max(14, Math.min(40, (r.y1 - r.y0) * 0.75));
+        ctx.font = `${fs}px system-ui, sans-serif`;
+        ctx.fillText(r.parts.map((R) => R.text).join(" "), rtl ? u.x1 : u.x0, (r.y0 + r.y1) / 2 + fs * 0.35);
+      }
+      markChosen(box, u);
+      ctx.direction = "ltr";
+    }
+    mathLayer(mathBoxes);
+    graphLayer();
+    if (rect) {
+      ctx.setLineDash([6, 4]); ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1.5;
+      ctx.strokeRect(Math.min(rect.x0, rect.x1), Math.min(rect.y0, rect.y1), Math.abs(rect.x1 - rect.x0), Math.abs(rect.y1 - rect.y0));
+      ctx.setLineDash([]);
+    }
+    hint.style.display = strokes.length ? "none" : "";
+  }
+  function markChosen(box, u) {
+    if (!chosen.has(box.id)) return;
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1.5;
+    ctx.strokeRect(u.x0 - 6, u.y0 - 6, u.x1 - u.x0 + 12, u.y1 - u.y0 + 12); ctx.setLineDash([]);
+  }
+  /** Accepted formulas as MathML where their ink was (one element per row); only rebuilt when they change. */
+  const mathEl = $("wb-math");
+  let mathSig = "";
+  function mathLayer(list) {
+    const items = list.flatMap(({ rows, u }) => rows.map((r) => {
+      const h = r.y1 - r.y0, latex = r.parts.map((R) => R.text).join(" ");
+      const mms = r.parts.map((R) => asterMath.of(R.text, R.line.words[0].cands, draw));
+      return { x: u.x0, y: r.y0, h, fs: Math.max(16, Math.min(48, h * 0.6)), latex, mm: mms.every(Boolean) ? mms.join(" ") : null };
+    }));
+    const sig = JSON.stringify(items.map((i) => [i.x, i.y, i.fs, i.latex, !!i.mm]));
+    if (sig === mathSig) return;
+    mathSig = sig;
+    mathEl.replaceChildren(...items.map((i) => {
+      const d = el("div", "wb-formula");
+      d.style.left = i.x + "px"; d.style.top = i.y + "px"; d.style.minHeight = i.h + "px"; d.style.fontSize = i.fs + "px";
+      if (i.mm) d.innerHTML = i.mm; else { d.textContent = i.latex; d.classList.add("mono"); }
+      return d;
+    }));
+  }
+  // ---------- graphs of formulas (step 4): a board object next to its formula, following it ----------
+  const graphsEl = $("wb-graphs");
+  const relist = () => { renderDone(); draw(); };
+  /** The graph kind of a formula box (one formula), or null. */
+  function plotFor(box) {
+    if (box.script !== "math" || box.parts.length !== 1) return null;
+    const R = box.parts[0], calc = asterMath.calc(R.text, R.line.words[0].cands, relist);
+    return (calc && calc.plot) || null;
+  }
+  /** The graph of a box (rebuilt when its formula's graph changes); null without one or while loading. */
+  function graphWidget(box) {
+    const plot = box.graph && plotFor(box);
+    if (!plot || !asterPlot.get(relist)) return null;
+    const key = JSON.stringify(plot);
+    if (!box.gw || box.gw.key !== key) {
+      const host = el("div", "wb-graph");
+      host.title = "Sleep om te schuiven, scroll om te zoomen";
+      box.gw = { key, host, ...asterPlot.widget(plot, box.graph, host) };
+      box.gw.refresh();
+      rerender();
+    }
+    return box.gw;
+  }
+  /** The graphs on the board, right of their formula (or under it when there is no room). */
+  function graphLayer() {
+    const { width: W, height: H } = pad.getBoundingClientRect(), hosts = [];
+    for (const box of boxes) {
+      const gw = box.graph && graphWidget(box);
+      if (!gw) continue;
+      const u = boxBbox(box), g = box.graph;
+      let x = u.x1 + 24, y = u.y0 - 10;
+      if (x + g.w > W) { x = Math.max(0, Math.min(u.x0, W - g.w)); y = u.y1 + 14; }
+      y = Math.max(4, Math.min(y, H - g.h - 6)); // on the board, also when the formula is low
+      gw.host.style.left = x + "px"; gw.host.style.top = y + "px";
+      hosts.push(gw.host);
+    }
+    const now = [...graphsEl.children];
+    if (now.length !== hosts.length || now.some((n, i) => n !== hosts[i])) graphsEl.replaceChildren(...hosts);
+  }
+  /** Under a formula with a graph: the formula as LaTeX to correct (the graph follows), sliders and zoom. */
+  function plotEditor(box) {
+    const R = box.parts[0], wrap = el("div", "wb-plot"), gw = graphWidget(box);
+    const l = el("label"), i = el("input"); i.type = "text"; i.value = R.text; i.className = "mono"; i.spellcheck = false;
+    i.onchange = () => { if (i.value.trim()) { R.text = i.value.trim(); relist(); } };
+    l.append(el("span", "pct", "Formule verbeteren (LaTeX): "), i);
+    wrap.append(l);
+    if (gw) wrap.append(gw.controls);
+    else wrap.append(el("span", "pct", plotFor(box) ? "De grafiek laadt…" : "Bij deze formule hoort geen grafiek."));
+    wrap.append(el("span", "pct", "Sleep in de grafiek op het schrijfvlak om te schuiven, scroll om te zoomen. Verbeter je de formule, dan past de grafiek zich aan."));
+    return wrap;
+  }
+  function light(node, ids, ink) {
+    const on = () => { if (popover && popover.dataset.keep) return; lit = litMap(ids, ink); draw(); };
+    const off = () => { if (popover && popover.dataset.keep) return; lit.clear(); draw(); };
+    node.addEventListener("mouseenter", on); node.addEventListener("mouseleave", off);
+    node.addEventListener("focusin", on); node.addEventListener("focusout", off);
+  }
+
+  // ---------- tools ----------
+  function setTool(t) {
+    tool = t;
+    penBtn.classList.toggle("on", t === "pen"); penBtn.setAttribute("aria-pressed", String(t === "pen"));
+    selBtn.classList.toggle("on", t === "sel"); selBtn.setAttribute("aria-pressed", String(t === "sel"));
+    pad.style.cursor = t === "sel" ? "cell" : "crosshair";
+  }
+  penBtn.onclick = () => setTool("pen");
+  selBtn.onclick = () => setTool("sel");
+  langSel.onchange = () => {
+    lang = langSel.value; if (lang) lastLang = lang;
+    if (writing && writing.state !== "recognizing") writing.script = lang || writing.script;
+    hint.textContent = lang === "shapes" ? "Teken een vorm, lijn, pijl of ruimtefiguur" : lang ? "Schrijf hier" + (lang === "arabic" ? " (van rechts naar links)" : "") : "Kies een taal in de balk en schrijf een of meer regels";
+  };
+  document.addEventListener("keydown", (e) => {
+    const t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT");
+    if (typing) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && (review || pending)) { e.preventDefault(); undo(); return; }
+    if (e.key === "Escape") closePop();
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "h" && $("wb").getBoundingClientRect().top < innerHeight && $("wb").getBoundingClientRect().bottom > 0) {
+      langSel.value = lang ? "" : lastLang; langSel.dispatchEvent(new Event("change"));
+    }
+  });
+  $("wb-clear").onclick = () => {
+    if (pending) flush();
+    strokes = []; groups = []; writing = null; review = null; hideCard(); panel.hidden = true; panel.replaceChildren();
+    boxes = []; chosen.clear(); editing = null; spin = null; cutting = null; renderDone(); msg(""); draw();
+  };
+
+  // ---------- writing ----------
+  const pos = (e) => { const r = pad.getBoundingClientRect(); return { x: +(e.clientX - r.left).toFixed(1), y: +(e.clientY - r.top).toFixed(1), t: Math.round(performance.now() - t0) }; };
+  pad.addEventListener("pointerdown", (e) => {
+    closePop();
+    pad.setPointerCapture(e.pointerId);
+    const p = pos(e);
+    // a solid being edited: dragging over it turns it (sideways: about its axis; up and down: tilting)
+    if (editing && s3 && cutting) {
+      // drawing a cross-section: three points on the solid (corners and edge middles snap)
+      const m = editing.parts[0].shape.geometry.model3d, q = s3.pickPoint(m, p);
+      if (!q) { msg("Klik op het figuur: drie punten bepalen het snijvlak.", true); return; }
+      cutting.push(q); msg("");
+      if (cutting.length === 3) {
+        const pts = cutting; cutting = null;
+        if (!s3.sectionOf(m, { points: pts })) { msg("Deze drie punten bepalen geen snijvlak (ze liggen op één lijn).", true); rerender(); draw(); return; }
+        setModel(editing, { ...m, sections: [...(m.sections || []), { points: pts }] });
+      } else { rerender(); draw(); }
+      return;
+    }
+    if (editing && s3) {
+      const m = editing.parts[0].shape.geometry.model3d, b = solidBox(m);
+      if (p.x > b.x0 - 20 && p.x < b.x1 + 20 && p.y > b.y0 - 20 && p.y < b.y1 + 20) { spin = { x: p.x, y: p.y, yaw: m.yaw, pitch: m.pitch }; return; }
+    }
+    if (tool === "sel") { rect = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; draw(); return; }
+    if (cardFor && cardFor !== writing) { cardFor.state = "ink"; }
+    hideCard();
+    let g = null;
+    if (lang) {
+      if (!writing || !["writing", "ready"].includes(writing.state)) { writing = { id: nextGroup++, script: lang, ids: [], state: "writing" }; groups.push(writing); }
+      writing.state = "writing"; g = writing;
+    }
+    cur = { id: "s" + nextStroke++, points: [p], hidden: false };
+    strokes.push(cur); if (g) g.ids.push(cur.id);
+    draw();
+  });
+  pad.addEventListener("pointermove", (e) => {
+    if (spin) {
+      const p = pos(e), m = editing.parts[0].shape.geometry.model3d;
+      setModel(editing, { ...m, yaw: wrap180(spin.yaw + (p.x - spin.x) * 0.6), pitch: wrap180(spin.pitch + (p.y - spin.y) * 0.6) }, true);
+      return;
+    }
+    if (rect) { const p = pos(e); rect.x1 = p.x; rect.y1 = p.y; draw(); return; }
+    if (!cur) return;
+    for (const ev of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) cur.points.push(pos(ev));
+    draw();
+  });
+  const up = () => {
+    if (spin) { spin = null; rerender(); return; }
+    if (rect) { selection(); return; }
+    if (!cur) return;
+    cur = null;
+    if (writing && writing.state === "writing" && writing.ids.length) {
+      clearTimeout(cardTimer);
+      const g = writing;
+      cardTimer = setTimeout(() => { if (g.state === "writing") showCard(g); }, WAIT_CARD);
+    }
+  };
+  pad.addEventListener("pointerup", up); pad.addEventListener("pointercancel", up);
+
+  /** The selection tool: strokes at least half inside the rectangle form a new group. */
+  function selection() {
+    const x0 = Math.min(rect.x0, rect.x1), x1 = Math.max(rect.x0, rect.x1), y0 = Math.min(rect.y0, rect.y1), y1 = Math.max(rect.y0, rect.y1);
+    rect = null;
+    const busy = new Set([...(review ? review.group.ids : []), ...(pending ? pending.group.ids : [])]);
+    const ids = strokes.filter((s) => !s.hidden && !busy.has(s.id)
+      && s.points.filter((p) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1).length * 2 >= s.points.length).map((s) => s.id);
+    if (!ids.length) { draw(); return; }
+    for (const g of groups) if (g.state !== "done") g.ids = g.ids.filter((id) => !ids.includes(id));
+    const g = { id: nextGroup++, script: lang || lastLang, ids, state: "ready", fromSelection: true };
+    groups.push(g);
+    draw(); showCard(g);
+  }
+
+  // ---------- "Gereed voor schriftherkenning?" ----------
+  function showCard(g) {
+    g.state = "ready"; cardFor = g;
+    card.replaceChildren(el("span", null, g.script === "shapes" ? "Gereed voor vormherkenning?" : "Gereed voor schriftherkenning?"));
+    if (g.fromSelection) {
+      const s = langSel.cloneNode(true); s.removeAttribute("id"); s.querySelector('option[value=""]').remove(); s.value = g.script;
+      s.setAttribute("aria-label", "Taal"); s.onchange = () => { g.script = s.value; showCard(g); };
+      card.append(s);
+    }
+    const yes = el("button", "yes", "✓"), no = el("button", "no", "✗");
+    yes.type = no.type = "button"; yes.title = "Herkennen"; no.title = "Niet herkennen: het blijft inkt";
+    yes.onclick = () => recognize(g);
+    no.onclick = () => { g.state = "ink"; if (writing === g) writing = null; hideCard(); draw(); };
+    card.append(yes, no);
+    card.hidden = false;
+    const b = bbox(g.ids), w = pad.getBoundingClientRect().width;
+    card.style.top = Math.min(b.y1 + 12, pad.getBoundingClientRect().height - 40) + "px";
+    card.style.left = Math.max(4, Math.min(b.x0, w - card.offsetWidth - 4)) + "px";
+    draw();
+  }
+  function hideCard() { clearTimeout(cardTimer); card.hidden = true; cardFor = null; }
+
+  /** Lines: horizontal bands with at least 50% overlap; dots and short marks go to the line they overlap most. */
+  function splitLines(ids) {
+    const items = ids.map((id) => { const ys = byId(id).points.map((p) => p.y); return { id, y0: Math.min(...ys), y1: Math.max(...ys) }; });
+    const hs = items.map((i) => i.y1 - i.y0).sort((a, b) => a - b), med = hs[hs.length >> 1] || 1;
+    const big = items.filter((i) => i.y1 - i.y0 >= med * 0.35).sort((a, b) => a.y0 - b.y0);
+    const small = items.filter((i) => i.y1 - i.y0 < med * 0.35);
+    const lines = [];
+    for (const it of big) {
+      const h = Math.max(1, it.y1 - it.y0);
+      let best = null, bo = 0;
+      for (const L of lines) { const o = (Math.min(L.y1, it.y1) - Math.max(L.y0, it.y0)) / h; if (o > bo) { bo = o; best = L; } }
+      if (best && bo >= 0.5) { best.ids.push(it.id); best.y0 = Math.min(best.y0, it.y0); best.y1 = Math.max(best.y1, it.y1); }
+      else lines.push({ ids: [it.id], y0: it.y0, y1: it.y1 });
+    }
+    if (!lines.length) return [ids];
+    for (const it of small) {
+      const c = (it.y0 + it.y1) / 2;
+      let best = lines[0], bd = Infinity;
+      for (const L of lines) { const d = c >= L.y0 && c <= L.y1 ? 0 : Math.min(Math.abs(c - L.y0), Math.abs(c - L.y1)); if (d < bd) { bd = d; best = L; } }
+      best.ids.push(it.id);
+    }
+    return lines.sort((a, b) => a.y0 - b.y0).map((L) => ids.filter((id) => L.ids.includes(id)));
+  }
+
+  // ---------- recognising ----------
+  async function recognize(g) {
+    if (review) { msg("Rond eerst de open herkenning af.", true); return; }
+    if (pending) flush();
+    hideCard(); if (writing === g) writing = null;
+    g.state = "recognizing"; draw();
+    // a formula and a drawn shape are one whole; writing is split into lines
+    const parts = g.script === "math" || g.script === "shapes" ? [g.ids] : splitLines(g.ids);
+    msg(g.script === "shapes" ? "Bezig met herkennen…" : `Bezig met herkennen… (${parts.length} ${parts.length === 1 ? "regel" : "regels"})`);
+    const results = new Array(parts.length);
+    let next = 0, failed = 0, lastErr = "";
+    async function worker() {
+      while (next < parts.length) {
+        const i = next++;
+        try {
+          const res = await fetch("/v1/demo/recognitions", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ script: g.script, strokes: parts[i].map((id) => ({ id, points: byId(id).points })) }) });
+          const j = await res.json();
+          if (!res.ok) throw new Error(j.error && j.error.code === "BUSY" ? "Het is nu druk. Probeer het over een minuut opnieuw." : (j.error && j.error.message) || "HTTP " + res.status);
+          results[i] = j;
+        } catch (e) { failed++; lastErr = e.message || String(e); }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(PARALLEL, parts.length) }, worker));
+    const lines = [];
+    parts.forEach((ids, i) => { if (results[i] && (results[i].text || "").trim()) lines.push(makeLine(results[i], ids)); });
+    if (!lines.length) { g.state = "ink"; draw(); msg(lastErr ? "Niet herkend: " + lastErr : g.script === "shapes" ? "Geen vorm herkend; het blijft inkt." : "Niets herkend; het blijft inkt.", true); return; }
+    g.state = "review"; g.lines = lines;
+    review = { group: g, lines, sel: firstUnsure(lines), hist: [], started: Date.now() };
+    msg(failed ? `${failed} regel(s) niet herkend; die blijven inkt. ${lastErr}` : `Herkend (${lines[0].rec.package}, ${Math.round(lines[0].rec.ms)} ms)`, failed > 0);
+    render(); draw();
+  }
+
+  function makeLine(r, ids) {
+    const rtl = r.script === "arabic";
+    if (r.script === "shapes") {
+      // one drawing, one "word": the shape candidates; c is the candidate with its clean shape
+      const cs = (r.shapes && r.shapes.candidates) || [];
+      const w = { cands: cs.map((c) => ({ text: c.shape, p: c.p, nl: c.nl, c })), pick: 0, mode: "chars", own: "", chars: [], decision: null, strokeIds: ids.slice() };
+      return { rec: r, ids, rtl: false, math: false, shape: true, words: [w], edits: [], typed: null, links: [] };
+    }
+    if (r.script === "math") {
+      const w = { cands: [{ text: r.text, p: r.confidence, mathml: r.math && r.math.mathml, mathjson: r.math && r.math.mathjson, plot: r.math && r.math.plot }, ...(r.alternatives || []).map((a) => ({ text: a.text, p: a.p, mathml: a.mathml, mathjson: a.mathjson, plot: a.plot }))], pick: 0, mode: "chars", own: "",
+        chars: (r.symbols || []).map((s) => ({ cands: [{ text: s.token, p: s.p }, ...(s.alternatives || []).map((a) => ({ text: a.token, p: a.p }))], pick: 0, own: null, strokeIds: s.strokeIds || [] })),
+        decision: null, strokeIds: ids.slice() };
+      return { rec: r, ids, rtl: false, math: true, words: [w], edits: [], typed: null, links: [] };
+    }
+    const words = (r.words || []).map((w) => ({
+      cands: [{ text: w.text, p: w.p }, ...w.alternatives], pick: 0, mode: "chars", own: "", decision: null,
+      // i: the character's index in the recognised word (null for one the writer inserted); gone: removed by the writer
+      chars: w.chars.map((c, i) => ({ cands: [{ text: c.char, p: c.p }, ...c.alternatives], pick: 0, own: null, strokeIds: c.strokeIds || [], ink: c.ink || null, i, gone: false })),
+      strokeIds: w.chars.flatMap((c) => c.strokeIds || []), ink: w.chars.every((c) => c.ink) ? w.chars.flatMap((c) => c.ink) : null,
+    }));
+    return { rec: r, ids, rtl, math: false, words, edits: [], typed: null, links: [] };
+  }
+  function firstUnsure(lines) {
+    for (const [l, L] of lines.entries()) for (const [w, W] of L.words.entries()) if (!W.decision && (W.cands[0].p ?? 1) < LOW) return { l, w };
+    for (const [l, L] of lines.entries()) for (const [w, W] of L.words.entries()) if (!W.decision) return { l, w };
+    return { l: 0, w: 0 };
+  }
+
+  // ---------- the text of a word / line ----------
+  const charText = (c) => c.own ?? c.cands[c.pick].text;
+  const live = (w) => w.chars.filter((c) => !c.gone);
+  /** A character typed in by the writer: no candidates from the model and no ink. */
+  const added = (t) => ({ cands: [{ text: t, p: null }], pick: 0, own: null, strokeIds: [], ink: null, i: null, gone: false });
+  /** Back to the recognised characters: inserted ones go, removed ones come back. */
+  function resetChars(w) { w.chars = w.chars.filter((c) => c.i != null); w.chars.forEach((c) => { c.pick = 0; c.own = null; c.gone = false; }); }
+  /** Formula with the chosen symbols put in: the n-th occurrence of a symbol's token gets its new reading. */
+  function substituted(w) {
+    const base = w.cands[0].text, seen = {}, reps = [];
+    for (const c of w.chars) {
+      const orig = c.cands[0].text, n = (seen[orig] = (seen[orig] ?? -1) + 1);
+      if (charText(c) === orig || !orig) continue;
+      let at = -1; for (let k = 0; k <= n; k++) { at = base.indexOf(orig, at + 1); if (at < 0) break; }
+      if (at >= 0) reps.push({ at, len: orig.length, text: charText(c) });
+    }
+    let t = base;
+    for (const r of reps.sort((a, b) => b.at - a.at)) t = t.slice(0, r.at) + r.text + t.slice(r.at + r.len);
+    return t;
+  }
+  function wordText(L, w) {
+    if (L.shape) return w.cands[w.pick].text;
+    if (w.mode === "own") return w.own;
+    if (w.mode === "alt") return w.cands[w.pick].text;
+    return L.math ? substituted(w) : live(w).map(charText).join("");
+  }
+  const lineText = (L) => L.typed ?? L.words.map((w) => wordText(L, w)).join(" ");
+  function wordP(L, w) {
+    if (L.shape) return w.cands[w.pick].p;
+    if (w.mode === "own") return null;
+    if (w.mode === "alt") return w.cands[w.pick].p;
+    return wordText(L, w) === w.cands[0].text ? w.cands[0].p : null;
+  }
+
+  // ---------- changes, with undo ----------
+  function change(f) {
+    review.hist.push({ sel: { ...review.sel }, lines: review.lines.map((L) => JSON.stringify({ words: L.words, edits: L.edits, typed: L.typed, links: L.links })) });
+    f();
+    if (review.lines.every((L) => L.words.every((w) => w.decision))) finish(); else { render(); draw(); }
+  }
+  function edit(L, detail) { L.edits.push({ kind: "edit", text: lineText(L), detail: { ...detail, at: new Date().toISOString() } }); }
+  function nextUndecided() {
+    const { l, w } = review.sel, flat = [];
+    review.lines.forEach((L, i) => L.words.forEach((W, j) => flat.push({ l: i, w: j, W })));
+    const k = flat.findIndex((x) => x.l === l && x.w === w);
+    const nx = [...flat.slice(k + 1), ...flat.slice(0, k)].find((x) => !x.W.decision);
+    if (nx) review.sel = { l: nx.l, w: nx.w };
+  }
+  function undo() {
+    if (pending) { // the decision has not gone to Digital Ink yet: reopen
+      clearTimeout(pending.timer); clearInterval(pending.tick);
+      const g = pending.group;
+      for (const id of g.ids) { const s = byId(id); if (s) s.hidden = false; }
+      takeOut(g.result); renderDone();
+      g.result = null; g.state = "review"; review = pending.review; pending = null;
+      msg("Teruggedraaid; er is niets verstuurd."); render(); draw(); return;
+    }
+    if (!review || !review.hist.length) {
+      if (review) { // undo the recognition itself: the ink comes back
+        review.group.state = "ink"; review = null; panel.hidden = true; panel.replaceChildren(); msg("Herkenning ongedaan gemaakt; het blijft inkt."); draw();
+      }
+      return;
+    }
+    const h = review.hist.pop();
+    review.sel = h.sel;
+    review.lines.forEach((L, i) => Object.assign(L, JSON.parse(h.lines[i])));
+    render(); draw();
+  }
+
+  // ---------- the panel with two bars ----------
+  function closePop() {
+    if (popover && popover.dataset.keep) { lit.clear(); draw(); }
+    popover?.remove(); popover = null; document.removeEventListener("pointerdown", outside, true);
+  }
+  function outside(e) { if (popover && !popover.contains(e.target)) closePop(); }
+  /** A list of candidates (each with its percentage), optional sections, and "type it yourself". */
+  /** keep: ink to keep lit while the list is open (the "does the lit ink match?" question). */
+  function openPop(anchor, items, own, keep) {
+    closePop();
+    const p = el("div", "wb-pop"); p.setAttribute("role", "menu");
+    if (keep) { p.dataset.keep = "1"; lit = litMap(keep.ids, keep.ink); draw(); }
+    /** A text field in the list; ask: { label, value, done }. */
+    const askIn = (ask) => {
+      p.replaceChildren();
+      const f = el("form", "own"), i = el("input"), ok = el("button", null, "OK");
+      i.dir = "auto"; i.value = ask.value; i.setAttribute("aria-label", ask.label); i.placeholder = ask.label; ok.type = "submit";
+      f.append(i, ok); f.onsubmit = (e) => { e.preventDefault(); const v = i.value.trim(); if (v) { closePop(); ask.done(v); } };
+      p.append(f); i.focus(); i.select();
+    };
+    for (const it of items) {
+      if (it.head) { p.append(el("div", "wb-head", it.head)); continue; }
+      const b = el("button", "wb-opt" + (it.cur ? " cur" : "")); b.type = "button"; b.setAttribute("role", "menuitem");
+      if (it.mathml) { const m = el("span", "mathml-chip"); m.innerHTML = it.mathml; b.append(m); b.title = it.text; }
+      else b.append(el("bdi", null, it.text));
+      if (it.p != null) b.append(sup(it.p));
+      b.onclick = () => { if (it.ask) { askIn(it.ask); return; } closePop(); it.go(); }; p.append(b);
+    }
+    if (own) {
+      const b = el("button", "wb-opt own", own.label); b.type = "button";
+      b.onclick = () => askIn(own);
+      p.append(b);
+    }
+    document.body.append(p);
+    const r = anchor.getBoundingClientRect();
+    p.style.left = Math.max(8, Math.min(scrollX + r.left, scrollX + document.documentElement.clientWidth - p.offsetWidth - 8)) + "px";
+    p.style.top = scrollY + r.bottom + 4 + "px";
+    popover = p;
+    setTimeout(() => document.addEventListener("pointerdown", outside, true), 0);
+    p.querySelector("button")?.focus();
+  }
+
+  /** A recognised shape: the chosen shape (with ✓ and ✗) on top, the other candidates below. */
+  function renderShape() {
+    const L = review.lines[0], W = L.words[0], cur = W.cands[W.pick];
+    const pick = (k) => change(() => {
+      const from = W.cands[W.pick].text;
+      W.pick = k; W.mode = k === 0 ? "chars" : "alt";
+      edit(L, { gekozen: "kandidaat", balk: "vormen", oud: from, nieuw: W.cands[k].text, kans: W.cands[k].p });
+    });
+    const top = el("div", "wb-bar"), items = el("div", "wb-items");
+    top.append(el("span", "lbl", "Vorm"), items);
+    const box = el("span", "wb-word sel" + (W.decision ? " " + W.decision : ""));
+    const chip = el("button", "chip"); chip.type = "button"; chip.title = "Andere vormen";
+    chip.append(el("bdi", null, cur.nl), sup(cur.p), " ▾");
+    if (cur.p < LOW) chip.classList.add("low");
+    chip.onclick = () => openPop(chip, W.cands.map((c, k) => ({ text: c.nl, p: c.p, cur: k === W.pick, go: () => pick(k) })), null);
+    const yes = el("button", "mini yes" + (W.decision === "ok" ? " on" : ""), "✓"), no = el("button", "mini no" + (W.decision === "no" ? " on" : ""), "✗");
+    yes.type = no.type = "button"; yes.title = "Deze vorm klopt: de nette vorm komt in de plaats van de schets"; no.title = "Geen vorm: de schets blijft inkt";
+    yes.onclick = () => change(() => { W.decision = "ok"; });
+    no.onclick = () => change(() => { W.decision = "no"; });
+    box.append(chip, yes, no); items.append(box); panel.append(top);
+    const bot = el("div", "wb-bar"), others = el("div", "wb-items");
+    bot.append(el("span", "lbl", "Andere vormen"), others);
+    W.cands.forEach((c, k) => {
+      if (k === W.pick) return;
+      const b = el("button", "chip char"); b.type = "button"; b.append(el("bdi", null, c.nl), sup(c.p));
+      if (c.p < LOW) b.classList.add("low");
+      b.onclick = () => pick(k);
+      others.append(b);
+    });
+    if (W.cands.length < 2) others.append(el("span", "pct", "geen andere vormen"));
+    panel.append(bot);
+    const act = el("div", "wb-actions"), back = el("button", null, "↶ Ongedaan maken");
+    back.type = "button"; back.onclick = undo;
+    act.append(back, el("span", "status", "De blauwe lijn is de nette vorm; ✓ zet hem op het schrijfvlak."));
+    panel.append(act);
+  }
+
+  function render() {
+    closePop();
+    panel.replaceChildren(); panel.hidden = false;
+    if (review.lines[0].shape) { renderShape(); return; }
+    const math = review.lines[0].math, { l, w } = review.sel, L = review.lines[l], W = L.words[w];
+
+    // top bar: whole words (or the formula), each with ✓ and ✗
+    const top = el("div", "wb-bar"), items = el("div", "wb-items");
+    top.append(el("span", "lbl", math ? "Formule" : "Woorden"), items);
+    review.lines.forEach((Ln, li) => {
+      const line = el("div", "wb-line"); line.dir = Ln.rtl ? "rtl" : "ltr";
+      Ln.words.forEach((Wd, wi) => {
+        const box = el("span", "wb-word" + (li === l && wi === w ? " sel" : "") + (Wd.decision ? " " + Wd.decision : ""));
+        const chip = el("button", "chip"); chip.type = "button";
+        const text = wordText(Ln, Wd), p = wordP(Ln, Wd);
+        // a formula as mathematics: whichever reading is chosen, also one changed per symbol or typed
+        const mm = Ln.math ? asterMath.of(text, Wd.cands, () => { if (review) render(); draw(); }) : null;
+        if (mm) { const m = el("span", "mathml-chip"); m.innerHTML = mm; chip.append(m); }
+        else { const t = el("bdi", Ln.math ? "mono" : null, text); chip.append(t); }
+        if (p != null) chip.append(sup(p)); else chip.append(el("sup", null, "✎"));
+        if (p != null && p < LOW) chip.classList.add("low");
+        chip.append(" ▾");
+        chip.title = "Andere kandidaten";
+        chip.onclick = () => {
+          review.sel = { l: li, w: wi }; render();
+          const anchor = panel.querySelector(`[data-w="${li}-${wi}"] .chip`) || chip;
+          const real = Wd.cands.map((c, k) => ({ ...c, k })).filter((c) => !c.via), via = Wd.cands.map((c, k) => ({ ...c, k })).filter((c) => c.via);
+          const pickWord = (k) => change(() => {
+            const from = wordText(Ln, Wd);
+            Wd.pick = k; Wd.mode = k === 0 ? "chars" : "alt";
+            if (k === 0) resetChars(Wd);
+            edit(Ln, { gekozen: "kandidaat", balk: "woorden", plek: { regel: li, woord: wi }, oud: from, nieuw: wordText(Ln, Wd), kans: Wd.cands[k].p, via: Wd.cands[k].via || null });
+          });
+          const list = real.map((c) => ({ text: c.text, p: c.p, mathml: math ? asterMath.of(c.text, Wd.cands) : null, cur: Wd.mode !== "own" && Wd.pick === c.k, go: () => pickWord(c.k) }));
+          if (via.length) list.push({ head: "Andere letter?" }, ...via.map((c) => ({ text: c.text, p: c.p, cur: Wd.pick === c.k, go: () => pickWord(c.k) })));
+          openPop(anchor, list, { label: math ? "Zelf typen…" : "Zelf typen…", value: text, done: (v) => change(() => {
+            const from = wordText(Ln, Wd); Wd.own = v; Wd.mode = "own";
+            edit(Ln, { gekozen: "getypt", balk: "woorden", plek: { regel: li, woord: wi }, oud: from, nieuw: v });
+          }) });
+        };
+        light(box, Wd.strokeIds, Wd.ink);
+        const yes = el("button", "mini yes" + (Wd.decision === "ok" ? " on" : ""), "✓"), no = el("button", "mini no" + (Wd.decision === "no" ? " on" : ""), "✗");
+        yes.type = no.type = "button"; yes.title = "Dit klopt"; no.title = "Dit niet: het handschrift komt terug";
+        yes.onclick = () => change(() => { review.sel = { l: li, w: wi }; Wd.decision = Wd.decision === "ok" ? null : "ok"; if (Wd.decision) nextUndecided(); });
+        no.onclick = () => change(() => { review.sel = { l: li, w: wi }; Wd.decision = Wd.decision === "no" ? null : "no"; if (Wd.decision) nextUndecided(); });
+        box.dataset.w = `${li}-${wi}`;
+        box.append(chip, yes, no); line.append(box);
+      });
+      items.append(line);
+    });
+    panel.append(top);
+
+    // bottom bar: the characters (symbols) of the chosen word
+    const bot = el("div", "wb-bar"), chars = el("div", "wb-items"); chars.dir = L.rtl ? "rtl" : "ltr";
+    bot.append(el("span", "lbl", math ? "Symbolen" : "Tekens"), chars);
+    if (W.mode !== "chars") chars.append(el("span", "pct", W.mode === "own" ? "zelf getypt; ✗ zet de herkende tekens terug" : "ander woord gekozen; ✗ zet de herkende tekens terug"));
+    else if (!W.chars.length) chars.append(el("span", "pct", "geen losse tekens"));
+    else W.chars.forEach((c, j) => {
+      // plek.teken is the index in the recognised word (null for an inserted character); plek.positie the place in
+      // the word as it stands now, so the indices of the recognition stay valid after inserting or removing
+      const positie = live(W).indexOf(c), plek = { regel: l, woord: w, teken: c.i, positie };
+      const chip = el("button", "chip char" + (c.gone ? " gone" : "") + (c.i == null ? " added" : "")); chip.type = "button";
+      chip.append(el("bdi", math ? "mono" : null, charText(c)));
+      if (c.gone) {
+        chip.append(el("sup", null, "✕")); chip.title = "Weggehaald: klik om het terug te zetten";
+        light(chip, c.strokeIds, c.ink);
+        chip.onclick = () => openPop(chip, [{ text: "↺ Teken terugzetten", go: () => change(() => {
+          const from = wordText(L, W); c.gone = false;
+          edit(L, { gekozen: "teruggezet", balk: "tekens", plek: { ...plek, positie: live(W).indexOf(c) }, oud: from, nieuw: wordText(L, W), tekst: charText(c) });
+        }) }], null, { ids: c.strokeIds, ink: c.ink });
+        chars.append(chip); return;
+      }
+      const p = c.own != null ? null : c.cands[c.pick].p;
+      if (p != null) chip.append(sup(p)); else chip.append(el("sup", null, c.i == null ? "+" : "✎"));
+      if (p != null && p < LOW) chip.classList.add("low");
+      chip.title = c.i == null ? "Ingevoegd teken" : "Andere kandidaten voor dit teken";
+      light(chip, c.strokeIds, c.ink);
+      const link = c.i != null && L.links.find((x) => x.woord === w && x.teken === c.i);
+      if (link) { chip.classList.add(link.klopt ? "link-ok" : "link-no"); chip.title += link.klopt ? " (markering bevestigd)" : " (markering klopt niet)"; }
+      // the writer confirms (or not) that the lit ink is this character: the only checked links
+      const confirm = (klopt) => change(() => {
+        L.links = L.links.filter((x) => !(x.woord === w && x.teken === c.i));
+        L.links.push({ woord: w, teken: c.i, tekst: charText(c), strokeIds: c.strokeIds, ink: c.ink || undefined, klopt, at: new Date().toISOString() });
+      });
+      const items = c.cands.map((k, i) => ({ text: k.text, p: k.p, cur: c.own == null && c.pick === i, go: () => change(() => {
+        const from = charText(c); c.pick = i; c.own = null;
+        edit(L, { gekozen: "kandidaat", balk: "tekens", plek, oud: from, nieuw: charText(c), kans: k.p, strokeIds: c.strokeIds, ink: c.ink || undefined });
+      }) }));
+      if (c.i != null && (c.strokeIds.length || (c.ink && c.ink.length))) items.push({ head: "Is de oplichtende inkt dit " + (math ? "symbool" : "teken") + "?" },
+        { text: "✓ Ja, dat klopt", cur: link?.klopt === true, go: () => confirm(true) },
+        { text: "✗ Nee, andere inkt", cur: link?.klopt === false, go: () => confirm(false) });
+      if (!math) {
+        // a letter too many or too few: insert before or after this one, or remove it (a word keeps at least one)
+        const insert = (after) => ({ label: after ? "Teken erna" : "Teken ervoor", value: "", done: (v) => {
+          const t = Array.from(v.replace(/\s+/g, "")).slice(0, 20); if (!t.length) return;
+          change(() => {
+            const from = wordText(L, W), at = W.chars.indexOf(c) + (after ? 1 : 0), nw = t.map(added);
+            W.chars.splice(at, 0, ...nw);
+            edit(L, { gekozen: "ingevoegd", balk: "tekens", plek: { regel: l, woord: w, teken: null, positie: live(W).indexOf(nw[0]) }, oud: from, nieuw: wordText(L, W), tekst: t.join("") });
+          });
+        } });
+        items.push({ head: "Een teken te veel of te weinig?" },
+          { text: "＋ Teken " + (L.rtl ? "ervoor (rechts)" : "ervoor") + " invoegen…", ask: insert(false) },
+          { text: "＋ Teken " + (L.rtl ? "erna (links)" : "erna") + " invoegen…", ask: insert(true) },
+          { text: "⌫ Dit teken weghalen", go: () => {
+            if (live(W).length < 2) { msg("Een woord houdt ten minste één teken. Klopt het hele woord niet, gebruik dan ✗ bij het woord.", true); return; }
+            change(() => {
+              const from = wordText(L, W);
+              if (c.i == null) W.chars.splice(W.chars.indexOf(c), 1); else c.gone = true;
+              L.links = L.links.filter((x) => !(c.i != null && x.woord === w && x.teken === c.i));
+              edit(L, { gekozen: "weggehaald", balk: "tekens", plek, oud: from, nieuw: wordText(L, W), tekst: charText(c), kans: p, strokeIds: c.strokeIds, ink: c.ink || undefined });
+            });
+          } });
+      }
+      chip.onclick = () => openPop(chip, items,
+      { label: math ? "Ander symbool…" : "Ander teken…", value: charText(c), done: (v) => change(() => {
+        const from = charText(c); c.own = v;
+        edit(L, { gekozen: "getypt", balk: "tekens", plek, oud: from, nieuw: v, strokeIds: c.strokeIds, ink: c.ink || undefined });
+      }) }, { ids: c.strokeIds, ink: c.ink });
+      chars.append(chip);
+    });
+    const yes = el("button", "mini yes", "✓"), no = el("button", "mini no", "✗");
+    yes.type = no.type = "button"; yes.title = "Het woord klopt nu, zoals het letter voor letter staat"; no.title = "Correctie terugdraaien naar de herkende tekens";
+    yes.onclick = () => change(() => { W.decision = "ok"; nextUndecided(); });
+    no.onclick = () => change(() => {
+      const from = wordText(L, W);
+      W.mode = "chars"; W.pick = 0; W.own = ""; resetChars(W);
+      if (from !== wordText(L, W)) edit(L, { gekozen: "terug", balk: "tekens", plek: { regel: l, woord: w }, oud: from, nieuw: wordText(L, W) });
+    });
+    const side = el("span"); side.style.display = "inline-flex"; side.style.gap = "4px"; side.append(yes, no);
+    bot.append(side);
+    panel.append(bot);
+
+    // actions
+    const act = el("div", "wb-actions");
+    const all = el("button", "accept", "✓ Alles accepteren"), none = el("button", null, "✗ Alles verwerpen"), type = el("button", null, "⌨ Zelf typen"), back = el("button", null, "↶ Ongedaan maken");
+    for (const b of [all, none, type, back]) b.type = "button";
+    none.title = "Het hele handschrift komt terug, bijvoorbeeld als de taal verkeerd stond";
+    all.onclick = () => change(() => review.lines.forEach((Ln) => Ln.words.forEach((Wd) => { if (!Wd.decision) Wd.decision = "ok"; })));
+    none.onclick = () => change(() => review.lines.forEach((Ln) => Ln.words.forEach((Wd) => (Wd.decision = "no"))));
+    type.onclick = () => openPop(type, [], { label: "Zelf typen (deze regel)…", value: lineText(L), done: (v) => change(() => {
+      const from = lineText(L); L.typed = v; L.words.forEach((Wd) => (Wd.decision = "ok"));
+      edit(L, { gekozen: "getypt", balk: "regel", plek: { regel: l }, oud: from, nieuw: v });
+    }) });
+    back.onclick = undo;
+    const open = review.lines.reduce((n, Ln) => n + Ln.words.filter((Wd) => !Wd.decision).length, 0);
+    act.append(all, none, type, back, el("span", "status", `${open} nog open`));
+    panel.append(act);
+  }
+
+  // ---------- done: text boxes, then feedback after 10 s ----------
+  function finish() {
+    const g = review.group, rv = review;
+    g.result = rv.lines.map((L) => {
+      const ok = L.words.filter((w) => w.decision === "ok");
+      const text = L.typed ?? ok.map((w) => wordText(L, w)).join(" ");
+      const hide = L.typed != null || ok.length === L.words.length ? L.ids : ok.flatMap((w) => w.strokeIds);
+      for (const id of hide) { const s = byId(id); if (s) s.hidden = true; }
+      const links = L.links.length ? { koppelingen: L.links } : {};
+      const final = text ? { kind: "accept", text, detail: { verworpen_woorden: L.words.filter((w) => w.decision === "no").map((w) => wordText(L, w)), tijd_tot_accepteren_ms: Date.now() - rv.started, ...links } }
+                         : { kind: "reject", text: "", detail: { reden: "alle woorden ✗", ...links } };
+      // a shape: its clean shape takes the place of the ink
+      const shape = L.shape && text ? L.words[0].cands[L.words[0].pick] : null;
+      return { text, label: shape ? shape.nl : null, shape: shape ? shape.c : null, rtl: L.rtl, script: L.rec.script, bbox: bbox(hide.length ? hide : L.ids), hide, line: L, final };
+    });
+    g.state = "done"; review = null; panel.hidden = true; panel.replaceChildren(); closePop();
+    // B2: a line right next to a recognised text box (same line, same language) is added to that box
+    const joined = [];
+    for (const R of g.result) {
+      if (!R.text) continue;
+      const nb = R.shape ? null : neighbour(R);
+      if (nb) { nb.parts.push(R); joined.push(R); } else boxes.push({ id: nextBox++, script: R.script, parts: [R] });
+    }
+    renderDone();
+    let left = WAIT_SEND / 1000;
+    const show = () => {
+      status.className = "status"; status.replaceChildren(`Klaar. De feedback gaat over ${left} s naar Digital Ink. `);
+      const b = el("button", null, "↶ Ongedaan maken"); b.type = "button"; b.onclick = undo; status.append(b);
+      if (joined.length) {
+        const k = el("button", null, "Los houden"); k.type = "button"; k.title = "Toch een eigen tekstvak";
+        k.onclick = () => { for (const R of joined.splice(0)) { takeOut([R]); boxes.push({ id: nextBox++, script: R.script, parts: [R] }); } renderDone(); draw(); show(); };
+        status.append(" Toegevoegd aan het tekstvak ernaast. ", k);
+      }
+    };
+    pending = { group: g, review: rv, timer: setTimeout(flush, WAIT_SEND), tick: setInterval(() => { left--; if (left > 0) show(); }, 1000) };
+    show(); draw();
+  }
+
+  // ---------- text boxes: reading order, merging (B1 by hand, B2 by itself) ----------
+  const overlapY = (a, b) => Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  const height = (b) => Math.max(1, b.y1 - b.y0);
+  /** Rows: parts that overlap at least half vertically; within a row from left to right, or right to left. */
+  function layout(parts) {
+    const rows = [];
+    for (const R of [...parts].sort((a, b) => a.bbox.y0 - b.bbox.y0)) {
+      const row = rows.find((r) => overlapY(r, R.bbox) >= 0.5 * Math.min(height(r), height(R.bbox)));
+      if (row) { row.parts.push(R); row.y0 = Math.min(row.y0, R.bbox.y0); row.y1 = Math.max(row.y1, R.bbox.y1); }
+      else rows.push({ parts: [R], y0: R.bbox.y0, y1: R.bbox.y1 });
+    }
+    const rtl = parts.every((R) => R.rtl);
+    for (const r of rows) r.parts.sort((a, b) => (rtl ? b.bbox.x1 - a.bbox.x1 : a.bbox.x0 - b.bbox.x0));
+    return { rtl, rows: rows.sort((a, b) => a.y0 - b.y0) };
+  }
+  const boxText = (box) => layout(box.parts).rows.map((r) => r.parts.map((R) => R.label ?? R.text).join(" ")).join("\n");
+  function boxBbox(box) {
+    const bs = box.parts.map((R) => R.bbox);
+    return { x0: Math.min(...bs.map((b) => b.x0)), y0: Math.min(...bs.map((b) => b.y0)), x1: Math.max(...bs.map((b) => b.x1)), y1: Math.max(...bs.map((b) => b.y1)) };
+  }
+  /** A text box in the same language with a part on the same line, at most about a line height away. */
+  function neighbour(R) {
+    return boxes.find((box) => box.script === R.script && box.parts.some((P) => {
+      const h = Math.max(height(P.bbox), height(R.bbox));
+      const gap = Math.max(0, Math.max(P.bbox.x0, R.bbox.x0) - Math.min(P.bbox.x1, R.bbox.x1));
+      return overlapY(P.bbox, R.bbox) >= 0.5 * Math.min(height(P.bbox), height(R.bbox)) && gap <= h;
+    }));
+  }
+  /** Take line results out of their boxes; a box left empty goes. */
+  function takeOut(parts) {
+    for (const box of boxes) box.parts = box.parts.filter((R) => !parts.includes(R));
+    boxes = boxes.filter((box) => box.parts.length || (chosen.delete(box.id), false));
+  }
+  /** B1: the ticked boxes become one, at the place of the first. */
+  function mergeChosen() {
+    const sel = boxes.filter((b) => chosen.has(b.id));
+    if (sel.length < 2) return;
+    const scripts = new Set(sel.map((b) => b.script));
+    const box = { id: nextBox++, script: scripts.size === 1 ? sel[0].script : "gemengd", parts: sel.flatMap((b) => b.parts) };
+    boxes.splice(boxes.indexOf(sel[0]), 1, box);
+    boxes = boxes.filter((b) => !sel.includes(b));
+    chosen.clear(); renderDone(); draw();
+    msg("Tekstvakken samengevoegd.");
+  }
+  /** Back to one box per recognised line. */
+  function split(box) {
+    boxes.splice(boxes.indexOf(box), 1, ...box.parts.map((R) => ({ id: nextBox++, script: R.script, parts: [R] })));
+    chosen.delete(box.id); renderDone(); draw();
+  }
+
+  // ---------- a solid in 3D (the model Digital Ink returns, redrawn with its own /solid3d.js) ----------
+  const wrap180 = (a) => Math.round((((a + 180) % 360 + 360) % 360 - 180) * 10) / 10;
+  function solidBox(m) {
+    const r = s3.renderSolid(m), ps = [...r.visible, ...r.hidden].flat();
+    return { x0: Math.min(...ps.map((q) => q.x)), y0: Math.min(...ps.map((q) => q.y)), x1: Math.max(...ps.map((q) => q.x)), y1: Math.max(...ps.map((q) => q.y)) };
+  }
+  /** A new 3D model for a solid on the board: its clean drawing follows. `live`: while sliding or dragging
+   *  (only the shown values follow; the editor is rebuilt when it ends). */
+  function setModel(box, m, live) {
+    const R = box.parts[0], { d, hidden, sections } = s3.solidSvg(m);
+    R.shape = { ...R.shape, svg: d, svgHidden: hidden, svgSections: sections, geometry: { ...R.shape.geometry, model3d: m } };
+    if (live) syncEditor(m); else rerender();
+    draw();
+  }
+  // the editor is rebuilt after the event that changed it (its own input may still be busy: change, blur)
+  let rerenderTimer = 0;
+  const rerender = () => { clearTimeout(rerenderTimer); rerenderTimer = setTimeout(renderDone, 0); };
+  function syncEditor(m) {
+    for (const k of ["yaw", "pitch", "roll"]) { const i = doneList.querySelector(`[data-k="${k}"]`), o = doneList.querySelector(`[data-o="${k}"]`); if (i) i.value = m[k]; if (o) o.textContent = Math.round(m[k]) + "°"; }
+    const j = doneList.querySelector(".wb-3d-json"); if (j) j.textContent = JSON.stringify(m);
+  }
+  /** The attributes of a solid: sizes, the three angles and the projection, each editable. */
+  function editor(box) {
+    const R = box.parts[0], m = R.shape.geometry.model3d, wrap = el("div", "wb-3d");
+    const row = (label, input, out) => { const l = el("label"); l.append(el("span", null, label), input); if (out) l.append(out); wrap.append(l); };
+    for (const k of s3.DIMS[m.solid]) {
+      const i = el("input"); i.type = "number"; i.min = "1"; i.step = "1"; i.value = Math.round(m.dims[k]);
+      i.onchange = () => { const v = +i.value; if (v > 0) setModel(box, { ...m, dims: { ...m.dims, [k]: v } }); };
+      row(s3.NAMES_NL[k] || k, i);
+    }
+    for (const k of ["yaw", "pitch", "roll"]) {
+      const i = el("input"), o = el("output", null, Math.round(m[k]) + "°"); i.type = "range"; i.min = "-180"; i.max = "180"; i.step = "1"; i.value = m[k];
+      i.dataset.k = k; o.dataset.o = k;
+      i.oninput = () => setModel(box, { ...R.shape.geometry.model3d, [k]: +i.value }, true);
+      i.onchange = rerender;
+      row(s3.NAMES_NL[k], i, o);
+    }
+    const pr = el("select");
+    for (const [v, t] of [["orthographic", "loodrecht"], ["oblique", "schuin (scheve parallelprojectie)"]]) { const o = el("option", null, t); o.value = v; o.selected = m.projection === v; pr.append(o); }
+    pr.onchange = () => setModel(box, { ...m, projection: pr.value, oblique: pr.value === "oblique" ? m.oblique || { angle: 45, depth: 0.5 } : undefined });
+    row("projectie", pr);
+    if (m.projection === "oblique") {
+      const a = el("input"); a.type = "number"; a.step = "5"; a.value = Math.round(m.oblique.angle);
+      a.onchange = () => setModel(box, { ...m, oblique: { ...m.oblique, angle: +a.value } });
+      const dp = el("input"); dp.type = "number"; dp.step = "0.05"; dp.min = "0.1"; dp.max = "1"; dp.value = m.oblique.depth;
+      dp.onchange = () => setModel(box, { ...m, oblique: { ...m.oblique, depth: +dp.value } });
+      row("hoek diepte (°)", a); row("verkorting", dp);
+    }
+    // cross-sections: three points on the solid each; their shape and area
+    const SIDES = { 0: "gebogen (cirkel, ellips of deel ervan)", 3: "driehoek", 4: "vierhoek", 5: "vijfhoek", 6: "zeshoek" };
+    (m.sections || []).forEach((sec, k) => {
+      const x = s3.sectionOf(m, sec), l = el("div", "wb-3d-sec"), del = el("button", "mini no", "✗");
+      del.type = "button"; del.title = "Snijvlak weghalen";
+      del.onclick = () => setModel(box, { ...m, sections: m.sections.filter((_, j) => j !== k) });
+      l.append(el("span", null, `Snijvlak ${k + 1}: ` + (x ? `${SIDES[x.sides] || x.sides + "-hoek"}, oppervlakte ${Math.round(x.area)}` : "valt buiten het figuur")), del);
+      wrap.append(l);
+    });
+    const cut = el("button", null, cutting ? `Klik punt ${cutting.length + 1} van 3 op het figuur… (annuleren)` : "✂ Snijvlak tekenen"); cut.type = "button";
+    cut.onclick = () => { cutting = cutting ? null : []; msg(cutting ? "Klik drie punten op het figuur: hoekpunten en midden van ribben trekken aan." : ""); rerender(); draw(); };
+    wrap.append(cut);
+    const reset = el("button", null, "Zoals herkend"); reset.type = "button"; reset.onclick = () => setModel(box, R.model0);
+    const json = el("code", "wb-3d-json", JSON.stringify(m));
+    wrap.append(reset, el("span", "pct", "Sleep over het figuur op het schrijfvlak om het te draaien: opzij is draaiing, op en neer is kanteling."), json);
+    return wrap;
+  }
+  async function edit3d(box) {
+    cutting = null;
+    if (editing === box) { editing = null; renderDone(); draw(); return; }
+    try { s3 = s3 || await import("/solid3d.js"); } catch (e) { msg("De 3D-module laadt niet: " + (e.message || e), true); return; }
+    const R = box.parts[0];
+    if (!R.model0) R.model0 = R.shape.geometry.model3d;
+    editing = box; renderDone();
+  }
+
+  /** The list of text boxes: tick two or more to merge them; "Los maken" splits a merged one; "Terug naar
+   *  handschrift" brings the ink back (only on the board: Digital Ink keeps its decision). */
+  function renderDone() {
+    doneList.replaceChildren();
+    if (!boxes.length) return;
+    // shapes are not text: they are not merged
+    const texts = boxes.filter((b) => b.script !== "shapes");
+    if (texts.length > 1) {
+      const li = el("li", "wb-merge"), b = el("button", null, "⇔ Tekstvakken samenvoegen"); b.type = "button";
+      b.disabled = texts.filter((x) => chosen.has(x.id)).length < 2; b.onclick = mergeChosen;
+      li.append(b, el("span", "pct", b.disabled ? "Vink twee of meer tekstvakken aan." : `${chosen.size} gekozen`));
+      doneList.append(li);
+    }
+    for (const box of boxes) {
+      const li = el("li"), t = el("bdi", null, boxText(box)); t.dir = "auto"; t.style.whiteSpace = "pre-line"; t.style.display = "inline-block"; t.style.textAlign = "start";
+      if (box.script === "math") {
+        // a formula as mathematics (its LaTeX as the tooltip)
+        const mm = box.parts.map((R) => asterMath.of(R.text, R.line.words[0].cands, renderDone));
+        if (mm.every(Boolean)) { t.replaceChildren(); t.className = "mathml-chip"; t.innerHTML = mm.join(" "); t.title = boxText(box); }
+      }
+      if (texts.length > 1 && box.script !== "shapes") {
+        const c = el("input"); c.type = "checkbox"; c.checked = chosen.has(box.id); c.setAttribute("aria-label", "Kiezen om samen te voegen");
+        c.onchange = () => { if (c.checked) chosen.add(box.id); else chosen.delete(box.id); renderDone(); draw(); };
+        li.append(c);
+      }
+      li.append(el("span", "done", "✓"), t);
+      if (box.script === "shapes") li.append(el("span", "pct", "(vorm)"));
+      const solid = box.script === "shapes" && box.parts[0].shape && box.parts[0].shape.geometry.model3d;
+      if (solid) { const e3 = el("button", null, editing === box ? "Klaar met 3D" : "3D bewerken"); e3.type = "button"; e3.onclick = () => edit3d(box); li.append(e3); }
+      if (box.graph || plotFor(box)) {
+        const pb = el("button", null, box.graph ? "Grafiek weghalen" : "📈 Plot"); pb.type = "button";
+        pb.onclick = () => { box.graph = box.graph ? null : asterPlot.state(360, 260); box.gw = null; relist(); };
+        li.append(pb);
+      }
+      if (box.parts.length > 1) { const k = el("button", null, "Los maken"); k.type = "button"; k.title = "Weer een tekstvak per herkende regel"; k.onclick = () => split(box); li.append(k); }
+      const b = el("button", null, "Terug naar handschrift"); b.type = "button";
+      b.onclick = () => {
+        for (const R of box.parts) { R.undone = true; for (const id of R.hide) { const s = byId(id); if (s) s.hidden = false; } }
+        takeOut(box.parts); renderDone(); draw();
+      };
+      li.append(b);
+      doneList.append(li);
+      if (editing === box && s3) { const ed = el("li"); ed.append(editor(box)); doneList.append(ed); }
+      if (box.graph && box.parts.length === 1) { const ed = el("li"); ed.append(plotEditor(box)); doneList.append(ed); }
+    }
+    if (editing && !boxes.includes(editing)) editing = null;
+  }
+
+  async function flush() {
+    if (!pending) return;
+    const { group: g, timer, tick } = pending; pending = null;
+    clearTimeout(timer); clearInterval(tick);
+    let sent = 0, err = "";
+    for (const R of g.result) {
+      const L = R.line;
+      try {
+        const res = await fetch("/v1/demo/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ script: L.rec.script, strokes: L.ids.map((id) => ({ id, points: byId(id).points })), result: L.rec,
+            revisions: [...L.edits, R.final] }) });
+        if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error && j.error.code === "BUSY" ? "Het is nu druk; de feedback is niet verstuurd." : (j.error && j.error.message) || "HTTP " + res.status); }
+        sent++;
+      } catch (e) { err = e.message || String(e); }
+    }
+    if (err) msg(err, true); else msg(`Feedback verstuurd (${sent} ${sent === 1 ? "regel" : "regels"}). Dank je wel.`);
+  }
+
+
+  window.addEventListener("resize", size);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+  size(); setTool("pen");
+})();
+</script>
+</body>
+</html>

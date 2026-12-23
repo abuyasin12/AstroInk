@@ -1,0 +1,43 @@
+{
+  "name": "asterink",
+  "version": "0.0.1",
+  "description": "Recognition of handwritten mathematics from digital ink, with explicit notation profiles (including Dutch school notation).",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-MODELS",
+    "LICENSES",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "handwriting-recognition",
+    "math",
+    "ink",
+    "inkml",
+    "latex",
+    "mathml",
+    "education"
+  ],
+  "devDependencies": {
+    "@types/node": ">=22",
+    "onnxruntime-web": "1.31.1",
+    "typescript": ">=5.8"
+  }
+}

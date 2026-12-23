@@ -1,0 +1,20 @@
+name: Bug report
+description: Something in the code does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the input (notation tree or code), the output you got, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AsterInk version / commit
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Node 22.18 / Chrome 140 / ..."
